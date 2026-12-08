@@ -162,3 +162,6 @@ img{max-width:100%;height:auto;display:block}
   .mobile-bar .mb-wa,html.studio-open .mobile-bar .mb-call{gap:.5rem;padding-inline:.35rem}
   .mobile-bar .mb-wa .mb-ic,html.studio-open .mobile-bar .mb-call .mb-ic{width:34px;height:34px}
 }
+
+/* header link to the laser page (stays on phones; "עבודות" already steps aside there) */
+.page-top nav a{white-space:nowrap}

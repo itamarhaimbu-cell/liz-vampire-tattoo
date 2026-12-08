@@ -355,6 +355,19 @@
   }, isSmall ? { rootMargin: '0px 0px 20% 0px', threshold: 0 } : { threshold: 0.18 });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
+  /* ---------- laser section: the word fades letter by letter, once, when it is on screen ----------
+     (css/main.css .lz-fade; without motion the letters simply rest in their faded state) */
+  var lzSec = document.getElementById('laser');
+  if (lzSec && !reducedMotion && 'IntersectionObserver' in window) {
+    lzSec.classList.add('lz-ready');
+    var lzIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { lzSec.classList.add('lz-lit'); lzIo.disconnect(); }
+      });
+    }, { threshold: 0.6 });
+    lzIo.observe(lzSec.querySelector('.laser-title'));
+  }
+
   /* ---------- anchor links through Lenis ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {

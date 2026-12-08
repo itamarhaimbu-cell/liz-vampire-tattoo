@@ -341,7 +341,8 @@ async function otherPagesChecks(engine, browser) {
       const out = { fri1330: st() };
       for (const k of ['fri1430', 'fri0930', 'fri1030', 'tueNoon']) { window.__studioNow = CLOCK[k]; window.__studioRefresh(); out[k] = st(); }
       out.over = document.documentElement.scrollWidth - innerWidth;
-      const a = document.querySelector('a[href="/laser/"]');
+      // the first link a reader can see (the homepage's desktop menu link is hidden on phones, its menu link until opened)
+      const a = [...document.querySelectorAll('a[href="/laser/"]')].find((x) => x.getBoundingClientRect().height > 0);
       out.link = a ? Math.round(a.getBoundingClientRect().height) : (location.pathname === '/tattoos/' ? 'n/a' : 0);
       return out;
     }, CLOCK);

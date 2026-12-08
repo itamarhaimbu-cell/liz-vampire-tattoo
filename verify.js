@@ -530,7 +530,7 @@ function check(name, ok, detail) {
     galleryNear: Math.abs(document.querySelector('#gallery').getBoundingClientRect().top) < innerHeight * 1.2,
   }));
   check('mobile: hamburger menu opens, navigates, closes',
-    btnVisible && menuState.open && menuState.links === 8 && afterNav.closed && afterNav.galleryNear,
+    btnVisible && menuState.open && menuState.links === 9 && afterNav.closed && afterNav.galleryNear,
     JSON.stringify({ btnVisible, menuState, afterNav }));
 
   // hero ink-mask runs on mobile (portrait stencil over SD film)

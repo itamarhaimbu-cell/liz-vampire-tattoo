@@ -669,3 +669,69 @@ footer{
 .nav-cta .ic-phone{width:1.05em;height:1.05em}
 #mobileMenu .menu-cta .ic-phone{width:1.15em;height:1.15em}
 #mobileMenu nav a:nth-child(9),#mobileMenu nav a:nth-child(10){transition-delay:.35s}
+
+/* ---------- laser (tattoo removal): a short pointer to /laser/, the first solid section after the styles film ---------- */
+#laser{border-top:1px solid var(--line)}
+.laser-inner .kicker{margin-bottom:1.6rem}
+.laser-title{font-size:clamp(3rem,7.4vw,6.2rem);line-height:1.12}
+/* the word fades letter by letter. Resting state (no script, reduced motion) = already faded; with motion,
+   js/main.js marks the section .lz-ready (letters whole) and, once it is on screen, .lz-lit (they fade, in order) */
+.lz-fade{position:relative;display:inline-block}
+.lz-fade i{font-style:normal;opacity:var(--o)}
+.lz-ready .lz-fade i{opacity:1;transition:opacity 1s cubic-bezier(.22,1,.36,1);transition-delay:calc(.55s + var(--k) * .13s)}
+.lz-ready.lz-lit .lz-fade i{opacity:var(--o)}
+/* one pass of light over the word while it fades: a hairline that crosses it from its first letter to its last */
+.lz-beam{
+  position:absolute;top:.08em;bottom:.02em;right:0;width:2px;pointer-events:none;opacity:0;
+  background:var(--bone);box-shadow:0 0 14px 1px rgba(236,231,221,.55);
+}
+.lz-ready.lz-lit .lz-beam{animation:lzbeam 1.5s cubic-bezier(.45,.05,.55,.95) .45s 1 both}
+@keyframes lzbeam{0%{opacity:0;right:0}12%{opacity:.9}88%{opacity:.9}100%{opacity:0;right:100%}} /* stays inside the word: nothing to scroll sideways to */
+.cur{font-family:var(--sans);font-weight:700} /* Suez One draws the shekel sign as letters */
+.laser-lede{margin-top:1.8rem;max-width:50ch;color:var(--bone-dim);font-size:clamp(1.1rem,1.8vw,1.4rem);font-weight:300;line-height:1.9}
+.laser-facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2.6rem 0 2.8rem}
+.laser-facts li{border-top:1px solid rgba(236,231,221,.5);padding:1.3rem .2rem 0;display:flex;flex-direction:column;gap:.4rem}
+.laser-facts strong{font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,1.9vw,1.5rem);line-height:1.35;color:var(--bone)}
+.laser-facts li > span{color:var(--bone-dim);font-size:1.02rem;line-height:1.7}
+html.a11y-contrast .lz-fade i{opacity:1!important}
+html.a11y-contrast .lz-beam{display:none}
+@media (max-width:820px){
+  .laser-title{font-size:min(13.6vw,4.4rem);line-height:1.08}
+  .laser-title .lz-l1,.laser-title .lz-l2{display:block}
+  .laser-inner{padding-top:4.2rem;padding-bottom:4rem}
+  .laser-lede{margin-top:1.3rem;line-height:1.75}
+  .laser-facts{grid-template-columns:1fr;gap:0;margin:2rem 0 2.2rem}
+  .laser-facts li{padding:1.05rem 0 1.15rem}
+  .laser-btn{display:block;text-align:center;padding:.95rem 1rem;letter-spacing:.04em}
+}
+@media (min-width:821px) and (max-height:820px){
+  .laser-title{font-size:clamp(2.8rem,11vh,5.2rem)}
+  .laser-facts{margin:2rem 0 2.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .lz-beam{display:none}
+}
+html.a11y-still .lz-beam{display:none}
+
+/* the menu's link to the laser page: seven links + the pill still sit on one line on a small laptop */
+.topbar nav a{white-space:nowrap}
+@media (min-width:821px) and (max-width:1180px){
+  .topbar nav{gap:clamp(.9rem,1.9vw,1.6rem);font-size:.9rem}
+  .nav-cta{padding-inline:1rem;font-size:.9rem}
+}
+/* narrower still: the links take the room between the logo and the pill (centring them on the page would run them into the pill) */
+@media (min-width:821px) and (max-width:1000px){
+  .topbar{grid-template-columns:auto 1fr auto}
+}
+#mobileMenu nav a:nth-child(11){transition-delay:.35s}
+/* phones: seven links + the contact button fit a short screen without scrolling */
+@media (max-width:820px) and (max-height:720px){
+  #mobileMenu nav{gap:1.15rem}
+  #mobileMenu nav a{font-size:1.7rem}
+  #mobileMenu .menu-cta{margin-top:.7rem}
+  #mobileMenu .menu-call{margin-top:-.3rem}
+}
+@media (max-width:820px) and (max-height:600px){
+  #mobileMenu nav{gap:.8rem}
+  #mobileMenu nav a{font-size:1.45rem}
+}
