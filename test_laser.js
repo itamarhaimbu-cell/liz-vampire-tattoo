@@ -137,8 +137,8 @@ async function pageChecks(engine, browser, view, reduce) {
     check(tag + 'reduced motion: no pinned scene, all 5 steps are plain text, nothing waits for an entrance',
       !scene.on && !scene.js && scene.capsVisible === 5 && scene.wrapH < 4.8, JSON.stringify(scene));
   } else {
-    check(tag + 'scene: pinned, captions 1→5 swap by scroll position, the drawing ends with no ink',
-      scene.on && scene.js && JSON.stringify(scene.seen) === '[0,1,2,3,4,4]' && +scene.inkEnd === 0 && +scene.inkStart === 1 && Math.abs(scene.pinnedTop) <= 1 && scene.capMid >= 2,
+    check(tag + 'scene: pinned, captions 1→5 swap by scroll position, the drawing ends as a faint trace, never fully clean',
+      scene.on && scene.js && JSON.stringify(scene.seen) === '[0,1,2,3,4,4]' && +scene.inkEnd > 0 && +scene.inkEnd <= 0.1 && +scene.inkStart === 1 && Math.abs(scene.pinnedTop) <= 1 && scene.capMid >= 2,
       JSON.stringify(scene));
   }
   check(tag + 'the fading tattoo is labelled המחשה', scene.note === 'המחשה', scene.note);
@@ -255,6 +255,8 @@ async function contentChecks(browser) {
     /₪\s*200/.test(T) && /חבילה של כמה טיפולים זולה יותר/.test(T) && /הייעוץ הראשון חינם/.test(T) && /מגיל 16/.test(T) && /רישיון משרד הבריאות/.test(T) && /מספר קטן של טיפולים/.test(T));
   check('nothing left from the mockup: no placeholder marks, no ₪000, no operator / training / certification claim, no test patch, no noindex',
     !/class="ph"/.test(d.html) && !/000/.test(T) && !/הסמכ|מוסמכ|הכשר|תעוד|מי מטפל|טסט|בדיקת עור|Q-Switched|ננומטר|nm\b/.test(T) && !/הדגמה בלבד/.test(T), '');
+  check('owner wording (8 Dec): Israeli machine with no word about other countries; the tattoo fades from session to session, no clean-skin or full-removal promise',
+    /מכשיר ישראלי/.test(T) && /הקעקוע דוהה מטיפול לטיפול/.test(T) && !/סיני|סין|העור נקי|הסרה מלאה|נעלם/.test(d.html), '');
   check('hours on the page: Sun–Thu 11:00–20:00, Fri 10:00–14:00', /11:00–20:00/.test(d.hours) && /10:00–14:00/.test(d.hours) && !/16:00/.test(d.html), d.hours);
 
   // accessibility (axe, WCAG 2 A/AA)

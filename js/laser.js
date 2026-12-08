@@ -164,7 +164,7 @@
 
     /* ---------- the scene ----------
        Above the bar the lines are already a step lighter and more broken; below it they are still as the last
-       treatment left them. Four passes and the drawing is gone. A pure function of scroll position; the captions
+       treatment left them. Four passes and the drawing has faded to a faint trace (it never shows a fully clean skin: no promise of full removal). A pure function of scroll position; the captions
        swap by pass with a short timed fade, they never ride the scroll. Without motion: all five captions, stacked. */
     var wrap = document.querySelector('[data-scene]');
     if (!wrap || still || !window.requestAnimationFrame) return;
@@ -173,7 +173,7 @@
     var below = wrap.querySelector('.art-below'), above = wrap.querySelector('.art-above'), beam = wrap.querySelector('.beam');
     var skinEl = wrap.querySelector('.skin');
     var caps = [].slice.call(wrap.querySelectorAll('[data-cap]')), ticks = [].slice.call(wrap.querySelectorAll('.ticks li'));
-    var LEVEL = [1, 0.62, 0.34, 0.13, 0];                        // how much ink is left after each pass
+    var LEVEL = [1, 0.62, 0.34, 0.16, 0.07];                     // how much ink is left after each pass
     var DASH = ['none', '11 4', '5 6', '1.5 8', '1 12'];          // and how broken the lines are
     var START = 0.08, SPAN = 0.21, PASSES = 4;                    // pass k runs START + k*SPAN .. +SPAN (sweep = first 78%)
     var target = 0, cur = 0, raf = 0, lastCap = -1, lastK = -1;
