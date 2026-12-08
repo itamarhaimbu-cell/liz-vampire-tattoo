@@ -41,12 +41,15 @@ function check(name, ok, detail) {
     tueNoon: Date.UTC(2026, 9, 6, 9, 0),        // Tue 12:00 summer time  -> open
     tueNight: Date.UTC(2026, 9, 6, 20, 0),      // Tue 23:00              -> closed
     satNoon: Date.UTC(2026, 9, 10, 9, 0),       // Sat 12:00              -> closed
-    fri15: Date.UTC(2026, 9, 9, 12, 0),         // Fri 15:00              -> open
-    fri17: Date.UTC(2026, 9, 9, 14, 0),         // Fri 17:00              -> closed
+    fri0930: Date.UTC(2026, 9, 9, 6, 30),       // Fri 09:30              -> closed
+    fri1030: Date.UTC(2026, 9, 9, 7, 30),       // Fri 10:30              -> open  (Friday opens at 10:00, an hour before the other days)
+    fri1330: Date.UTC(2026, 9, 9, 10, 30),      // Fri 13:30              -> open
+    fri1430: Date.UTC(2026, 9, 9, 11, 30),      // Fri 14:30              -> closed (Friday closes at 14:00)
+    winterFri1330: Date.UTC(2026, 11, 4, 11, 30), // Fri 13:30 winter time -> open  (a fixed +3 offset would say 14:30 = closed)
     winter1130: Date.UTC(2026, 11, 1, 9, 30),   // Tue 11:30 winter time  -> open  (a fixed +3 offset would say 12:30)
     winter1030: Date.UTC(2026, 11, 1, 8, 30),   // Tue 10:30 winter time  -> closed (a fixed +3 offset would say 11:30 = open)
   };
-  const CLOCK_EXPECT = { tueNoon: 'open', tueNight: 'closed', satNoon: 'closed', fri15: 'open', fri17: 'closed', winter1130: 'open', winter1030: 'closed' };
+  const CLOCK_EXPECT = { tueNoon: 'open', tueNight: 'closed', satNoon: 'closed', fri0930: 'closed', fri1030: 'open', fri1330: 'open', fri1430: 'closed', winterFri1330: 'open', winter1130: 'open', winter1030: 'closed' };
   const pinClock = async (pg, ms) => { await pg.evaluateOnNewDocument(`window.__studioNow = ${ms};`); return pg; };
   const _newPage = browser.newPage.bind(browser);
   browser.newPage = async () => pinClock(await _newPage(), CLOCK.tueNight);
@@ -388,12 +391,12 @@ function check(name, ok, detail) {
     seo.ld && seo.ld.type === 'TattooParlor' && seo.ld.url === 'https://lizvampiretattoo.com/' && logoOk && seo.ld.founding === '1996' &&
     seo.ld.noRating && seo.ld.noPostal && seo.ld.piercing && seo.ld.coverUp && seo.ld.noAcademy && seo.ld.geo[0] === 31.9611,
     JSON.stringify(seo.ld));
-  check('business info: hours Sun–Thu 11:00–20:00 + Fri 11:00–16:00, WhatsApp contact point, Google Maps place link',
-    seo.ld && seo.ld.hours.length === 2 && seo.ld.hours.includes('Sunday,Monday,Tuesday,Wednesday,Thursday 11:00 20:00') && seo.ld.hours.includes('Friday 11:00 16:00') && seo.ld.whatsapp && seo.ld.maps,
+  check('business info: hours Sun–Thu 11:00–20:00 + Fri 10:00–14:00, WhatsApp contact point, Google Maps place link',
+    seo.ld && seo.ld.hours.length === 2 && seo.ld.hours.includes('Sunday,Monday,Tuesday,Wednesday,Thursday 11:00 20:00') && seo.ld.hours.includes('Friday 10:00 14:00') && seo.ld.whatsapp && seo.ld.maps,
     JSON.stringify({ hours: seo.ld && seo.ld.hours, whatsapp: seo.ld && seo.ld.whatsapp, maps: seo.ld && seo.ld.maps }));
-  check('visible hours everywhere: Sun–Thu 11:00–20:00 and Fri 11:00–16:00 (nothing else)',
-    seo.hoursText.filter(h => h === '11:00–20:00').length >= 2 && seo.hoursText.filter(h => h === '11:00–16:00').length >= 2 &&
-    seo.hoursText.every(h => h === '11:00–20:00' || h === '11:00–16:00'), JSON.stringify(seo.hoursText));
+  check('visible hours everywhere: Sun–Thu 11:00–20:00 and Fri 10:00–14:00 (nothing else)',
+    seo.hoursText.filter(h => h === '11:00–20:00').length >= 2 && seo.hoursText.filter(h => h === '10:00–14:00').length >= 2 &&
+    seo.hoursText.every(h => h === '11:00–20:00' || h === '10:00–14:00'), JSON.stringify(seo.hoursText));
   check('FAQPage structured data mirrors the visible FAQ (same questions + answers)',
     !!seo.faqLd && seo.faqLd.mainEntity.length === seo.faqVisible.length &&
     seo.faqLd.mainEntity.every((q, i) => q.name === seo.faqVisible[i].q && q.acceptedAnswer.text === seo.faqVisible[i].a),
@@ -404,7 +407,7 @@ function check(name, ok, detail) {
   const crawl = await page.evaluate(async () => {
     const r = await fetch('/robots.txt'); const rt = await r.text();
     const sm = await fetch('/sitemap.xml'); const st = await sm.text();
-    const pages = ['', 'realism/', 'black-and-white/', 'color/', 'cover-up/', 'prices/', 'aftercare/', 'piercing/', 'accessibility.html', 'privacy.html', 'terms.html'];
+    const pages = ['', 'realism/', 'black-and-white/', 'color/', 'cover-up/', 'prices/', 'aftercare/', 'piercing/', 'laser/', 'accessibility.html', 'privacy.html', 'terms.html'];
     const locs = (st.match(/<loc>/g) || []).length;
     const served = {};
     for (const u of pages) served[u || '/'] = (await fetch('/' + u)).status;
@@ -412,7 +415,7 @@ function check(name, ok, detail) {
       sitemap: sm.ok && locs === pages.length && pages.every(u => st.includes('<loc>https://lizvampiretattoo.com/' + u + '</loc>')),
       allServed: Object.values(served).every(s => s === 200), served };
   });
-  check('robots.txt points to sitemap.xml; sitemap lists all 11 pages, each one served', crawl.robots && crawl.sitemap && crawl.allServed, JSON.stringify(crawl));
+  check('robots.txt points to sitemap.xml; sitemap lists all 12 pages, each one served', crawl.robots && crawl.sitemap && crawl.allServed, JSON.stringify(crawl));
 
   // FAQ accordion
   const faqCount = await page.evaluate(() => document.querySelectorAll('#faq details').length);
@@ -780,7 +783,7 @@ function check(name, ok, detail) {
       }
       return out;
     }, CLOCK);
-    check('hours: <html> is studio-open Sun–Thu 11–20 + Fri 11–16 Israel time, studio-closed otherwise (Tue 12:00, Tue 23:00, Sat 12:00, Fri 15:00, Fri 17:00, winter-time offsets)',
+    check('hours: <html> is studio-open Sun–Thu 11–20 + Fri 10–14 Israel time, studio-closed otherwise (Tue 12:00, Tue 23:00, Sat 12:00, Fri 09:30 / 10:30 / 13:30 / 14:30, winter-time offsets)',
       Object.keys(CLOCK_EXPECT).every(k => classes[k] === CLOCK_EXPECT[k]), JSON.stringify(classes));
     await clk.browserContext().close();
 

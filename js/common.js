@@ -36,7 +36,7 @@
      Call is the main button while someone can answer; WhatsApp is the main button when the studio is closed.
      Sets html.studio-open / html.studio-closed before the first paint — CSS does the swap, both links stay in the HTML.
      No class at all (JS off, or no time-zone support) = the WhatsApp-first layout. */
-  var OPEN_HOURS = { Sun: [11, 20], Mon: [11, 20], Tue: [11, 20], Wed: [11, 20], Thu: [11, 20], Fri: [11, 16] };
+  var OPEN_HOURS = { Sun: [11, 20], Mon: [11, 20], Tue: [11, 20], Wed: [11, 20], Thu: [11, 20], Fri: [10, 14] };
   function studioOpen() {
     try {
       // window.__studioNow lets the tests pin the clock; visitors always get the real time
@@ -57,7 +57,7 @@
     root.classList.toggle('studio-closed', !open);
   }
   applyHours();
-  setInterval(applyHours, 60000); // flips at 11:00 / 20:00 / Friday 16:00 without a reload
+  setInterval(applyHours, 60000); // flips at 11:00 / 20:00 (Friday 10:00 / 14:00) without a reload
   document.addEventListener('visibilitychange', function () { if (!document.hidden) applyHours(); });
   window.__studioRefresh = applyHours;
 
