@@ -155,6 +155,10 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 .machine h2{font-size:clamp(2.4rem,7vw,7rem)}
 .machine-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
 .shot{aspect-ratio:4/5}
+/* the maker's cut-out photo of the machine: shown whole at its own proportions on a filled tile, caption under it */
+.shot-photo{position:relative;background:var(--bone-2);border-radius:var(--r);overflow:hidden}
+.shot-photo img{position:absolute;inset:6% 8% 4.2rem;width:84%;height:calc(94% - 4.2rem);object-fit:contain;object-position:50% 100%}
+.shot-photo figcaption{position:absolute;inset-inline:1rem;bottom:1.3rem;text-align:center;font-size:var(--t-s);font-weight:600;color:#4a463f}
 .machine-facts > p{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.7}
 .machine dl{margin-top:clamp(2rem,5vh,3.4rem);display:grid;gap:8px}
 .machine dl > div{background:var(--bone-2);border-radius:var(--r);padding:1.5rem 1.7rem;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.4rem 2rem;align-items:baseline}
@@ -180,6 +184,13 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 .results > p{margin-top:1rem;font-size:clamp(1.12rem,1.5vw,1.3rem);color:var(--bone-dim)}
 .pairs{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(1.6rem,4vh,2.6rem)}
 .pairs .slot{aspect-ratio:4/5;color:var(--bone-dim)}
+/* AI illustrations: each photo fills its 4:5 tile (the files are 4:5, nothing is stretched) and always carries its label */
+.ba{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.ba img{display:block;width:100%;height:100%;object-fit:cover}
+.ba figcaption{position:absolute;inset:auto .8rem .8rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem}
+.ba figcaption strong,.ba .ai-note{background:var(--black);color:var(--bone);border-radius:999px;padding:.22rem .85rem;font-size:var(--t-s);line-height:1.5;white-space:nowrap}
+.ba figcaption strong{font-family:var(--sans);font-weight:700}
+.ba .ai-note{font-weight:600}
 
 /* ---------- 5 · price ---------- */
 .price{min-height:80svh;display:flex;flex-direction:column;justify-content:center}
@@ -304,12 +315,16 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 
   .machine-grid,.ways-grid,.about,.faq-sec{grid-template-columns:minmax(0,1fr)}
   .shot{aspect-ratio:4/3}
+  .shot-photo{aspect-ratio:4/5;max-height:78svh;width:100%}
   .machine dl > div{grid-template-columns:minmax(0,1fr)}
   .seg{display:flex}
   .seg button{flex:1 1 0;padding-inline:.6rem}
   .way-copy{min-height:11.5em}
   .pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pairs .slot{padding:.8rem}
+  .ba{border-radius:20px}
+  .ba figcaption{inset:auto .5rem .5rem;gap:.3rem}
+  .ba figcaption strong,.ba .ai-note{font-size:.8rem;padding:.16rem .6rem}
   .price{min-height:0}
   .price-row{flex-direction:column;align-items:stretch}
   .about-film{order:0;aspect-ratio:16/11}
@@ -359,7 +374,8 @@ html.a11y-contrast{--tone:#000;--bone-2:#fff}
 html.a11y-contrast .hx2 .fade i{opacity:1!important}
 html.a11y-contrast .cell,html.a11y-contrast .seg{outline:1px solid #fff}
 html.a11y-contrast .ch-bone .faq details,html.a11y-contrast .machine dl > div{outline:1px solid #000}
-html.a11y-contrast .skin-note,html.a11y-contrast .ch-bone .slot{color:#000}
+html.a11y-contrast .skin-note,html.a11y-contrast .ch-bone .slot,html.a11y-contrast .shot-photo figcaption{color:#000}
+html.a11y-contrast .shot-photo{outline:1px solid #000}
 html.a11y-contrast .way-skin .art{opacity:.3}
 html.a11y-contrast .strip img{filter:none}
 

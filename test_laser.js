@@ -147,10 +147,33 @@ async function pageChecks(engine, browser, view, reduce) {
   const body = await page.evaluate(() => {
     const vis = (el) => { const b = el.getBoundingClientRect(); const s = getComputedStyle(el); return b.width > 0 && b.height > 0 && s.visibility !== 'hidden' && +s.opacity > 0.99; };
     const slots = [...document.querySelectorAll('[data-photo-slot]')];
+    const fileW = (i) => +(/-(\d+)\.\w+$/.exec(i.currentSrc) || [0, 0])[1]; // the chosen file's real pixel width (naturalWidth is density-corrected)
     const imgs = [...document.querySelectorAll('img')].filter((i) => !i.closest('.strip')); // the strip drifts sideways: its lazy photos load as they come in
     return {
       hiddenRv: [...document.querySelectorAll('.rv')].filter((el) => !el.closest('.when-open') && !el.classList.contains('when-open') && !vis(el)).map((el) => el.className + ':' + el.textContent.trim().slice(0, 20)),
-      slots: slots.map((s) => s.getAttribute('data-photo-slot') + (vis(s) && /בקרוב/.test(s.textContent) ? '' : '!')),
+      slots: slots.map((s) => s.getAttribute('data-photo-slot')),
+      // the four before/after tiles are AI illustrations: each shows its label, says so in its alt, and is not stretched
+      ba: [...document.querySelectorAll('.pairs figure.ba')].map((f) => {
+        const i = f.querySelector('img'), b = i.getBoundingClientRect(), note = f.querySelector('.ai-note'), tag = f.querySelector('figcaption strong');
+        const ok = vis(f) && vis(note) && /המחשה/.test(note.textContent) && /AI/.test(note.textContent) && /^(לפני|אחרי)$/.test(tag.textContent) &&
+          /בינה מלאכותית/.test(i.alt) && /לא צילום של לקוח/.test(i.alt) && i.loading === 'lazy' && i.naturalWidth > 0 &&
+          Math.abs(i.naturalWidth / i.naturalHeight - b.width / b.height) < 0.01 && fileW(i) >= Math.floor(b.width * devicePixelRatio) &&
+          /\.(avif|webp)$/.test(i.currentSrc);
+        return f.getAttribute('data-ai-illustration') + (ok ? '' : '!' + JSON.stringify({ w: fileW(i), bw: b.width, bh: b.height, src: i.currentSrc }));
+      }),
+      // the machine photo: whole, at its own proportions, sharp for this screen, with its caption
+      machine: (() => {
+        const f = document.querySelector('.machine figure.shot-photo'); if (!f) return { ok: false };
+        const i = f.querySelector('img'), b = i.getBoundingClientRect(), fb = f.getBoundingClientRect(), cap = f.querySelector('figcaption');
+        const shown = Math.min(b.width / i.naturalWidth, b.height / i.naturalHeight) * i.naturalWidth; // object-fit: contain
+        const o = { fit: getComputedStyle(i).objectFit, w: fileW(i), shown: Math.round(shown), dpr: devicePixelRatio, src: i.currentSrc.split('/').pop(), cap: cap.textContent.replace(/ /g, ' '),
+          inside: b.left >= fb.left - 1 && b.right <= fb.right + 1 && b.top >= fb.top - 1 && b.bottom <= cap.getBoundingClientRect().top + 1, lazy: i.loading, alt: i.alt };
+        o.ok = vis(f) && o.fit === 'contain' && o.w > 0 && o.w >= Math.floor(o.shown * Math.min(o.dpr, 2)) && o.inside && o.lazy === 'lazy' && /\.(avif|webp)$/.test(o.src) &&
+          o.cap === 'פיקו 4 מבית לומניס · תמונת יצרן' && /לומניס/.test(o.alt) && /תמונת יצרן/.test(o.alt);
+        return o;
+      })(),
+      resultsLine: document.querySelector('#results > p').textContent,
+      ldHasImages: [...document.querySelectorAll('script[type="application/ld+json"]')].some((s) => /assets\/img\/laser/.test(s.textContent)),
       badImgs: imgs.filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.getAttribute('src')),
       overflow: document.documentElement.scrollWidth - innerWidth,
       strip: (() => { const s = document.querySelector('.strip'), on = getComputedStyle(s.querySelector('ul')).animationName !== 'none'; return { on, scroll: /auto|scroll/.test(getComputedStyle(s).overflowX) && [...s.querySelectorAll('li')].filter((li) => li.offsetWidth > 0).length === 5, first: s.querySelector('img').naturalWidth > 0 }; })(),
@@ -158,8 +181,11 @@ async function pageChecks(engine, browser, view, reduce) {
     };
   });
   check(tag + 'after scrolling the page, no text is left hidden', body.hiddenRv.length === 0, JSON.stringify(body.hiddenRv));
-  check(tag + 'photo slots: machine + 2 before/after pairs, visible and marked בקרוב',
-    JSON.stringify(body.slots) === '["machine","before-1","after-1","before-2","after-2"]', JSON.stringify(body.slots));
+  check(tag + 'no empty photo boxes left; before/after = 2 pairs of AI illustrations, each labelled "המחשה · נוצר ב-AI", honest alt, 4:5 unstretched, sharp, AVIF/WebP',
+    body.slots.length === 0 && JSON.stringify(body.ba) === '["before-1","after-1","before-2","after-2"]', JSON.stringify({ slots: body.slots, ba: body.ba }));
+  check(tag + 'the line above the grid says the photos are AI illustrations, not studio clients, and real ones are coming; none of them is in the structured data',
+    /בינה מלאכותית \(AI\)/.test(body.resultsLine) && /לא צילומים של לקוחות הסטודיו/.test(body.resultsLine) && /יעלו לכאן בקרוב/.test(body.resultsLine) && !body.ldHasImages, body.resultsLine);
+  check(tag + 'machine photo: the PiQo4 picture from Lumenis, whole and undistorted inside its tile, sharp, lazy, captioned', body.machine.ok, JSON.stringify(body.machine));
   check(tag + 'every image loaded', body.badImgs.length === 0, JSON.stringify(body.badImgs));
   check(tag + 'studio photo strip: ' + (reduce ? 'still, and can be scrolled by hand to reach every photo' : 'drifts'), body.strip.first && (reduce ? !body.strip.on && body.strip.scroll : body.strip.on), JSON.stringify(body.strip));
   check(tag + 'no sideways scroll at the end of the page', body.overflow <= 0, 'overflow ' + body.overflow);
