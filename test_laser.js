@@ -33,6 +33,7 @@ const CLOCK = {
 const VIEW = {
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
+  small: { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },   // the smallest phones
 };
 
 let pass = 0, fail = 0;
@@ -190,6 +191,51 @@ async function pageChecks(engine, browser, view, reduce) {
   check(tag + 'studio photo strip: ' + (reduce ? 'still, and can be scrolled by hand to reach every photo' : 'drifts'), body.strip.first && (reduce ? !body.strip.on && body.strip.scroll : body.strip.on), JSON.stringify(body.strip));
   check(tag + 'no sideways scroll at the end of the page', body.overflow <= 0, 'overflow ' + body.overflow);
 
+  // ---- why here: the Google rating leads (owner's pick, 9 Dec) ----
+  await page.evaluate(() => { const s = document.getElementById('about'); scrollTo(0, s.getBoundingClientRect().top + scrollY - 80); });
+  await page.waitForTimeout(2300); // the stars have filled
+  const about = await page.evaluate(() => {
+    const s = document.getElementById('about'), vw = document.documentElement.clientWidth;
+    const text = s.textContent.replace(/\s+/g, ' ');
+    const out = [];
+    s.querySelectorAll('*').forEach((el) => {
+      if (el.closest('.sr-only') || el.closest('svg')) return;
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height && (r.left < -1 || r.right > vw + 1)) out.push(el.tagName + '.' + el.className);
+    });
+    const links = [...s.querySelectorAll('a')].map((a) => ({ href: a.getAttribute('href'), h: Math.round(a.getBoundingClientRect().height), blank: a.target === '_blank', rel: a.rel }));
+    const card = s.querySelector('.score-card').getBoundingClientRect(), h2 = s.querySelector('h2').getBoundingClientRect(), lic = s.querySelector('.about-lic');
+    return {
+      text, out, links, h2: [...s.querySelectorAll('h2')].map((h) => h.textContent.replace(/\s+/g, ' ').trim()),
+      stars: s.querySelector('.score-stars').getAttribute('aria-label'), fill: getComputedStyle(s.querySelector('.score-fill')).clipPath,
+      lic: lic.textContent.trim(), licVisible: lic.getBoundingClientRect().height > 0 && +getComputedStyle(lic).opacity > 0.99,
+      rows: s.querySelectorAll('li').length, media: s.querySelectorAll('video, img').length,
+      cardFirst: card.top < h2.top, cardBeside: card.right <= h2.left && Math.abs((card.top + card.bottom) / 2 - (h2.top + s.querySelector('.about-text').getBoundingClientRect().bottom) / 2) < card.height,
+      page: document.documentElement.outerHTML,
+    };
+  });
+  check(tag + 'why-here section: the 4.6 card leads (' + (view === 'desktop' ? 'beside the heading' : 'above the heading') + '), stars read "4.6 מתוך 5 כוכבים" and are filled to 4.6, 244 Google reviews, one reviews link to Google Maps (new tab, ≥44px)',
+    /4\.6/.test(about.text) && /כוכבים ב־244 ביקורות בגוגל/.test(about.text) && about.stars === '4.6 מתוך 5 כוכבים' && /8\.3%/.test(about.fill) &&
+    about.links.length === 1 && /google\.com\/maps/.test(about.links[0].href) && about.links[0].blank && /noopener/.test(about.links[0].rel) && about.links[0].h >= 44 &&
+    (view === 'desktop' ? about.cardBeside : about.cardFirst), JSON.stringify({ stars: about.stars, fill: about.fill, links: about.links, first: about.cardFirst, beside: about.cardBeside }));
+  check(tag + 'why-here section: same heading, the removal sentence, and the licence as its one plain statement (no fact rows, no photo or film, no review quotes)',
+    about.h2.length === 1 && about.h2[0] === 'שלושים שנה של דיו.עכשיו גם מוציאים אותו.' && /להסיר כאן קעקוע, באותו מקום ובאותו יחס אישי/.test(about.text) &&
+    about.lic === 'לסטודיו רישיון משרד הבריאות.' && about.licVisible && about.rows === 0 && about.media === 0, JSON.stringify({ h2: about.h2, lic: about.lic, rows: about.rows, media: about.media }));
+  check(tag + 'why-here section: nothing reaches past the screen edge', about.out.length === 0, about.out.join(' | '));
+  check(tag + 'owner (9 Dec): "two generations" is nowhere on the laser page (text, meta, structured data, alt)', !/דורות|דור שני|דור השני/.test(about.page), '');
+  if (SHOTS && !reduce) {
+    await page.screenshot({ path: path.join(SHOTS, `laser-${view}-${engine}-about.png`) });
+    await page.addStyleTag({ content: '.top,.mobile-bar,.a11y,.cookie-note{visibility:hidden!important}' });
+    await page.locator('#about').screenshot({ path: path.join(SHOTS, `laser-${view}-${engine}-about-section.png`) });
+    await page.evaluate(() => document.head.lastElementChild.remove());
+  }
+  await page.addScriptTag({ content: AXE });
+  const aboutAxe = await page.evaluate(async () => {
+    const r = await window.axe.run(document.getElementById('about'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] } });
+    return r.violations.map((v) => v.id + ' (' + v.nodes.length + ')');
+  });
+  check(tag + 'why-here section: axe with no violations', aboutAxe.length === 0, aboutAxe.join(', '));
+
   // header: hides going down, returns on the way up, solid away from the first screen
   const head = await page.evaluate(async () => {
     const top = document.querySelector('.top'), wait = () => new Promise((r) => setTimeout(r, 120));
@@ -215,6 +261,7 @@ async function pageChecks(engine, browser, view, reduce) {
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(SHOTS, `laser-${view}-${engine}-full-page.png`), fullPage: true });
     for (const id of ['machine', 'ways', 'results', 'price', 'faq', 'contact']) {
+      if (view === 'small') break;
       await page.evaluate((id) => document.getElementById(id).scrollIntoView({ block: 'start' }), id);
       await page.waitForTimeout(500);
       await page.screenshot({ path: path.join(SHOTS, `laser-${view}-${engine}-${id}.png`) });
@@ -379,6 +426,44 @@ async function otherPagesChecks(engine, browser) {
   }
 }
 
+// every page at the four widths, the homepage also with reduced motion and in light mode (?lowgpu):
+// no sideways scroll (the laser footer wordmark used to be 22 px too wide at 320 px), no console errors, no failed requests
+async function widthSweep(engine, browser) {
+  const pages = ['/', '/laser/', '/tattoos/', '/realism/', '/black-and-white/', '/color/', '/cover-up/', '/prices/', '/aftercare/', '/piercing/', '/accessibility.html', '/privacy.html', '/terms.html'];
+  const runs = pages.map((u) => [u, false]).concat(pages.map((u) => [u, true]), [['/?lowgpu', false], ['/?lowgpu', true]]);
+  for (const w of [320, 360, 390, 1440]) {
+    const bad = [];
+    for (const reduce of [false, true]) {
+      const ctx = await browser.newContext(Object.assign({ locale: 'he-IL', reducedMotion: reduce ? 'reduce' : 'no-preference' },
+        w < 800 ? { viewport: { width: w, height: w === 320 ? 568 : 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: w, height: 900 } }));
+      await ctx.addInitScript('window.__studioNow = ' + CLOCK.tueNight + ';');
+      await ctx.route(/googletagmanager\.com|google-analytics\.com|doubleclick\.net|googleadservices\.com|google\.com\/(pagead|ccm|ads|maps)|googlesyndication\.com/, (r) => r.fulfill({ status: 204, body: '' }).catch(() => {}));
+      for (const [u, red] of runs) {
+        if (red !== reduce) continue;
+        const page = await ctx.newPage();
+        const errors = [];
+        page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+        page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+        page.on('response', (r) => { if (r.status() >= 400) errors.push(r.url() + ' ' + r.status()); });
+        await page.goto(BASE + u, { waitUntil: 'load' });
+        await page.evaluate(() => document.fonts && document.fonts.ready);
+        await walk(page);
+        const d = await page.evaluate(() => {
+          const de = document.documentElement, m = document.querySelector('.foot-mark'), r = m ? m.getBoundingClientRect() : null;
+          return { over: de.scrollWidth - de.clientWidth, markIn: !r || (r.left >= -1 && r.right <= de.clientWidth + 1), mark: m ? getComputedStyle(m).fontSize : '' };
+        });
+        if (d.over > 0 || !d.markIn || errors.length) bad.push(u + (reduce ? ' (reduced)' : '') + ' ' + JSON.stringify(d) + ' ' + errors.join(' | '));
+        if (SHOTS && u === '/laser/' && w === 320 && !reduce) await page.screenshot({ path: path.join(SHOTS, `footer-320-${engine}-after.png`) });
+        if (u === '/laser/' && !reduce) check(`[${engine} ${w}px] laser footer wordmark: inside the screen` + (w >= 360 ? ', the size it always had (7.2% of the width)' : ''),
+          d.markIn && (w < 360 || Math.abs(parseFloat(d.mark) - w * 0.072) < 0.1), JSON.stringify(d));
+        await page.close();
+      }
+      await ctx.close();
+    }
+    check(`[${engine} ${w}px] all ${pages.length} pages, with and without reduced motion, homepage also in light mode: no sideways scroll, no console errors, no failed requests`, bad.length === 0, bad.join(' || '));
+  }
+}
+
 // Friday 10:00–14:00 everywhere; the new page is linked like the other service pages
 async function siteChecks() {
   const get = async (u) => { const r = await fetch(BASE + u); return { status: r.status, html: await r.text() }; };
@@ -417,6 +502,9 @@ async function siteChecks() {
     const browser = await type.launch(engine === 'chromium' && process.env.CHROMIUM_CHANNEL ? { channel: process.env.CHROMIUM_CHANNEL } : {});
     if (engine === 'chromium') await contentChecks(browser);
     await otherPagesChecks(engine, browser);
+    await widthSweep(engine, browser);
+    await pageChecks(engine, browser, 'small', false);
+    await pageChecks(engine, browser, 'small', true);
     for (const view of ['phone', 'desktop']) {
       await pageChecks(engine, browser, view, false);
       await pageChecks(engine, browser, view, true);

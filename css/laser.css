@@ -200,14 +200,27 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 .price-row p{font-size:clamp(1.12rem,1.5vw,1.3rem)}
 .price-row .btn{flex:none}
 
-/* ---------- 6 · why here ---------- */
-.about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
-.about-film{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;max-height:82svh;order:2;background:var(--tone)}
-.about-film video{width:100%;height:100%;object-fit:cover}
-.about-text > p{margin-top:1.6rem;font-size:clamp(1.12rem,1.5vw,1.3rem)}
-.score{display:flex;align-items:center;gap:1.6rem;margin-top:clamp(2rem,6vh,3.6rem)}
-.score-n{font-family:var(--serif);font-size:clamp(4.5rem,9vw,8.5rem);line-height:.95}
-.score a{display:inline-block;min-height:44px;line-height:44px}
+/* ---------- 6 · why here: the Google rating leads (a bone card), the heading and the licence beside it ---------- */
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.score-card{
+  order:2;background:var(--bone);color:var(--black);border-radius:var(--r);font-weight:400;
+  padding:clamp(2.2rem,5vw,4.5rem) clamp(1.2rem,3vw,3rem);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.score-n{font-family:var(--serif);font-size:clamp(7rem,17vw,16rem);line-height:.9}
+.score-stars{position:relative;width:min(78%,16rem);margin-top:1.2rem;line-height:0}
+.score-stars svg{display:block;width:100%;height:auto;fill:rgba(6,6,6,.2)}
+.score-stars .score-fill{position:absolute;inset:0;fill:var(--black);clip-path:inset(0 8.3% 0 0)}   /* 4.6 of 5 */
+.score-count{margin-top:1.1rem;font-size:clamp(1.15rem,1.6vw,1.4rem);font-weight:600}
+.score-card .btn{margin-top:1.8rem}
+.about-text > p{margin-top:1.4rem;font-size:clamp(1.12rem,1.5vw,1.3rem)}
+.about-text > .about-lic{
+  margin-top:clamp(2rem,6vh,3.4rem);max-width:none;background:var(--tone);border-radius:var(--r);padding:1.3rem 1.7rem;
+  font-family:var(--serif);font-size:var(--t-m);line-height:1.3;
+}
+/* entrance: the stars fill once (html.js is never set with reduced motion) */
+html.js .score-stars .score-fill{clip-path:inset(0 100% 0 0)}
+html.js .score-card.in .score-fill{clip-path:inset(0 8.3% 0 0);transition:clip-path 1.2s var(--ease-out) .35s}
 
 /* ---------- 7 · FAQ on bone ---------- */
 .faq-sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.6rem,5vw,5rem);align-items:start}
@@ -250,7 +263,7 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 
 /* ---------- footer ---------- */
 .foot{padding:var(--gap) var(--m) 2.5rem;text-align:center;background:var(--black)}
-.foot-mark{font-family:var(--mark);font-size:clamp(1.6rem,7.2vw,7rem);line-height:1;letter-spacing:.02em;white-space:nowrap;display:block}
+.foot-mark{font-family:var(--mark);font-size:clamp(1rem,7.2vw,7rem);line-height:1;letter-spacing:.02em;white-space:nowrap;display:block}
 .foot p{max-width:none;margin-top:1.6rem;color:var(--bone-dim);font-size:var(--t-s)}
 .foot .foot-links{margin-top:.6rem;letter-spacing:normal;font-size:var(--t-s)}
 .foot a{text-decoration:underline;text-underline-offset:.2em;display:inline-block;min-height:44px;line-height:44px;border:0;padding:0}
@@ -327,7 +340,10 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
   .ba figcaption strong,.ba .ai-note{font-size:.8rem;padding:.16rem .6rem}
   .price{min-height:0}
   .price-row{flex-direction:column;align-items:stretch}
-  .about-film{order:0;aspect-ratio:16/11}
+  .score-card{order:0;padding-block:2rem}
+  .score-n{font-size:clamp(6rem,34vw,9rem)}
+  .score-card .btn{width:100%}
+  .about-text > .about-lic{padding:1.1rem 1.3rem 1.2rem}
   .faq-sec > h2{position:static}
   .cells{grid-template-columns:minmax(0,1fr)}
   .cell{min-height:0}
@@ -366,13 +382,14 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 /* ---------- focus rings: css/common.css draws them in bone; on bone ground they follow the text colour ---------- */
 .ch-bone :focus-visible,.cell-cta:focus-visible,.btn:focus-visible{outline-color:var(--black)}
 .ch-black .btn:focus-visible,.cell-cta:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+.ch-black .score-card .btn:focus-visible{outline-color:var(--black)}
 .faq details[open] :focus-visible{outline-color:var(--bone)}
 .ch-bone .slot{color:#4a463f}
 
 /* ---------- accessibility menu modes (css/common.css sets the html classes) ---------- */
 html.a11y-contrast{--tone:#000;--bone-2:#fff}
 html.a11y-contrast .hx2 .fade i{opacity:1!important}
-html.a11y-contrast .cell,html.a11y-contrast .seg{outline:1px solid #fff}
+html.a11y-contrast .cell,html.a11y-contrast .seg,html.a11y-contrast .about-lic{outline:1px solid #fff}
 html.a11y-contrast .ch-bone .faq details,html.a11y-contrast .machine dl > div{outline:1px solid #000}
 html.a11y-contrast .skin-note,html.a11y-contrast .ch-bone .slot,html.a11y-contrast .shot-photo figcaption{color:#000}
 html.a11y-contrast .shot-photo{outline:1px solid #000}

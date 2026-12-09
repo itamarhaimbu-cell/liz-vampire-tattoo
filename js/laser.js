@@ -94,19 +94,6 @@
     var art = mandala();
     document.querySelectorAll('[data-mandala]').forEach(function (el) { el.innerHTML = art; });
 
-    /* ---------- the studio film: fetched only when it is near the screen, never with reduced motion ---------- */
-    var film = document.querySelector('video[data-src]');
-    if (film && !still && 'IntersectionObserver' in window) {
-      var fio = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return;
-        fio.disconnect();
-        film.src = film.getAttribute('data-src');
-        var p = film.play();
-        if (p && p.catch) p.catch(function () {});
-      }, { rootMargin: '60% 0px' });
-      fio.observe(film);
-    }
-
     /* ---------- entrances: each group's parts rise one after another, once ---------- */
     if (!still) {
       var hero = document.querySelector('.hx2');
