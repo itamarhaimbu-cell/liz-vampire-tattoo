@@ -60,6 +60,8 @@ strong{font-weight:600}
 .top nav{display:flex;align-items:center;gap:clamp(1rem,2.6vw,2.2rem);font-size:1.02rem;font-weight:400}
 .top nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:opacity .2s ease}
 @media (hover:hover) and (pointer:fine){.top nav a:hover{opacity:.78}}
+/* desktop: the menu sits in the middle of the page (not in the space left beside the logo); the logo stays at the right */
+@media (min-width:821px){.top nav{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}}
 
 /* ---------- the one button ---------- */
 .btn{
