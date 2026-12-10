@@ -208,6 +208,11 @@ html.a11y-still .styles-list li{background-position:100% 0}
 .legal-top .brand-mark{height:44px;width:auto;display:block}
 .legal-back{font-size:1rem;color:var(--bone-dim);border-bottom:1px solid var(--line);padding-bottom:.1rem}
 .legal-back:hover{color:var(--bone);border-color:var(--bone)}
+/* desktop: the one header link sits in the middle of the page, like the menu on the other pages. Owner, 10 Dec 2026 */
+@media (min-width:821px){
+  .legal-top{position:relative}
+  .legal-back{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+}
 .legal{max-width:780px;margin:0 auto;padding:clamp(3rem,8vh,5rem) 1.4rem clamp(3rem,8vh,5rem)}
 .legal h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.2}
 .legal .updated{margin-top:.8rem;color:var(--bone-dim);font-size:.95rem}

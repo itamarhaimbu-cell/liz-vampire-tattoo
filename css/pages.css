@@ -165,3 +165,9 @@ img{max-width:100%;height:auto;display:block}
 
 /* header link to the laser page (stays on phones; "עבודות" already steps aside there) */
 .page-top nav a{white-space:nowrap}
+
+/* desktop: the menu sits in the middle of the page (not at the left edge); the logo stays at the right. Owner, 10 Dec 2026 */
+@media (min-width:821px){
+  .page-top{position:relative}
+  .page-top nav{position:absolute;left:50%;transform:translateX(-50%)}
+}
