@@ -131,7 +131,8 @@ async function pageChecks(engine, browser, view, reduce) {
     } else {
       out.capsVisible = [...wrap.querySelectorAll('[data-cap]')].filter((c) => { const s = getComputedStyle(c); return s.visibility !== 'hidden' && +s.opacity === 1 && c.getBoundingClientRect().height > 0; }).length;
     }
-    out.note = document.querySelector('.skin .skin-note').textContent;
+    out.note = document.querySelectorAll('.skin-note').length; // owner, 10 Dec 2026: no label on the two drawings
+    out.wordCount = (document.documentElement.outerHTML.match(/המחשה/g) || []).length; // text, alt, meta, structured data
     return out;
   });
   if (reduce) {
@@ -142,25 +143,26 @@ async function pageChecks(engine, browser, view, reduce) {
       scene.on && scene.js && JSON.stringify(scene.seen) === '[0,1,2,3,4,4]' && +scene.inkEnd > 0 && +scene.inkEnd <= 0.1 && +scene.inkStart === 1 && Math.abs(scene.pinnedTop) <= 1 && scene.capMid >= 2,
       JSON.stringify(scene));
   }
-  check(tag + 'the fading tattoo is labelled המחשה', scene.note === 'המחשה', scene.note);
+  check(tag + 'owner, 10 Dec: the two drawings carry no label, and the word המחשה is on the page once only (the line above the before/after grid)', scene.note === 0 && scene.wordCount === 1, JSON.stringify({ note: scene.note, count: scene.wordCount }));
 
   await walk(page);
   const body = await page.evaluate(() => {
     const vis = (el) => { const b = el.getBoundingClientRect(); const s = getComputedStyle(el); return b.width > 0 && b.height > 0 && s.visibility !== 'hidden' && +s.opacity > 0.99; };
     const slots = [...document.querySelectorAll('[data-photo-slot]')];
+    const noAi = (t) => !/(^|[^A-Za-z])AI([^A-Za-z]|$)|בינה מלאכותית|נוצר[הו]? ב/.test(t); // owner, 10 Dec 2026: no image says how it was made
     const fileW = (i) => +(/-(\d+)\.\w+$/.exec(i.currentSrc) || [0, 0])[1]; // the chosen file's real pixel width (naturalWidth is density-corrected)
     const imgs = [...document.querySelectorAll('img')].filter((i) => !i.closest('.strip')); // the strip drifts sideways: its lazy photos load as they come in
     return {
       hiddenRv: [...document.querySelectorAll('.rv')].filter((el) => !el.closest('.when-open') && !el.classList.contains('when-open') && !vis(el)).map((el) => el.className + ':' + el.textContent.trim().slice(0, 20)),
       slots: slots.map((s) => s.getAttribute('data-photo-slot')),
-      // the four before/after tiles are AI illustrations: each shows its label, says so in its alt, and is not stretched
+      // the four before/after tiles are illustrations: owner, 10 Dec 2026: nothing on the image but its לפני / אחרי tag, the alt only describes what is shown (no המחשה, no AI), and it is not stretched
       ba: [...document.querySelectorAll('.pairs figure.ba')].map((f) => {
-        const i = f.querySelector('img'), b = i.getBoundingClientRect(), note = f.querySelector('.ai-note'), tag = f.querySelector('figcaption strong');
-        const ok = vis(f) && vis(note) && /המחשה/.test(note.textContent) && /AI/.test(note.textContent) && /^(לפני|אחרי)$/.test(tag.textContent) &&
-          /בינה מלאכותית/.test(i.alt) && /לא צילום של לקוח/.test(i.alt) && i.loading === 'lazy' && i.naturalWidth > 0 &&
+        const i = f.querySelector('img'), b = i.getBoundingClientRect(), tag = f.querySelector('figcaption strong');
+        const ok = vis(f) && vis(tag) && /^(לפני|אחרי)$/.test(f.textContent.trim()) && noAi(i.alt) && !/המחשה|לא צילום/.test(i.alt) && /קעקוע/.test(i.alt) && /טיפולי לייזר/.test(i.alt) &&
+          i.loading === 'lazy' && i.naturalWidth > 0 &&
           Math.abs(i.naturalWidth / i.naturalHeight - b.width / b.height) < 0.01 && fileW(i) >= Math.floor(b.width * devicePixelRatio) &&
           /\.(avif|webp)$/.test(i.currentSrc);
-        return f.getAttribute('data-ai-illustration') + (ok ? '' : '!' + JSON.stringify({ w: fileW(i), bw: b.width, bh: b.height, src: i.currentSrc }));
+        return f.getAttribute('data-illustration') + (ok ? '' : '!' + JSON.stringify({ w: fileW(i), bw: b.width, bh: b.height, src: i.currentSrc }));
       }),
       // the machine photo: whole, at its own proportions, sharp for this screen, with its caption
       machine: (() => {
@@ -182,10 +184,10 @@ async function pageChecks(engine, browser, view, reduce) {
     };
   });
   check(tag + 'after scrolling the page, no text is left hidden', body.hiddenRv.length === 0, JSON.stringify(body.hiddenRv));
-  check(tag + 'no empty photo boxes left; before/after = 2 pairs of AI illustrations, each labelled "המחשה · נוצר ב-AI", honest alt, 4:5 unstretched, sharp, AVIF/WebP',
+  check(tag + 'no empty photo boxes left; before/after = 2 pairs of illustrations, no label on them (only the לפני / אחרי tag), alt only describes the picture, 4:5 unstretched, sharp, AVIF/WebP',
     body.slots.length === 0 && JSON.stringify(body.ba) === '["before-1","after-1","before-2","after-2"]', JSON.stringify({ slots: body.slots, ba: body.ba }));
-  check(tag + 'the line above the grid says the photos are AI illustrations, not studio clients, and real ones are coming; none of them is in the structured data',
-    /בינה מלאכותית \(AI\)/.test(body.resultsLine) && /לא צילומים של לקוחות הסטודיו/.test(body.resultsLine) && /יעלו לכאן בקרוב/.test(body.resultsLine) && !body.ldHasImages, body.resultsLine);
+  check(tag + 'the line above the grid is the one place that says the photos are illustrations, not studio clients, and real ones are coming; none of them is in the structured data',
+    body.resultsLine === 'התמונות כאן הן המחשה, ולא צילומים של לקוחות הסטודיו. תמונות אמיתיות של לקוחות יעלו לכאן בקרוב.' && /לא צילומים של לקוחות הסטודיו/.test(body.resultsLine) && /יעלו לכאן בקרוב/.test(body.resultsLine) && !body.ldHasImages, body.resultsLine);
   check(tag + 'machine photo: the PiQo4 picture from Lumenis, whole and undistorted inside its tile, sharp, lazy, captioned', body.machine.ok, JSON.stringify(body.machine));
   check(tag + 'every image loaded', body.badImgs.length === 0, JSON.stringify(body.badImgs));
   check(tag + 'studio photo strip: ' + (reduce ? 'still, and can be scrolled by hand to reach every photo' : 'drifts'), body.strip.first && (reduce ? !body.strip.on && body.strip.scroll : body.strip.on), JSON.stringify(body.strip));

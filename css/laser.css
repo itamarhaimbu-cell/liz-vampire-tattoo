@@ -115,7 +115,6 @@ html.js .hx2.is-lit .fade i{opacity:var(--o)}
 .skin .art{position:absolute;inset:9%}
 .skin .art-above{display:none}
 .beam{display:none}
-.skin-note{position:absolute;bottom:1rem;inset-inline-start:1.2rem;font-size:var(--t-s);font-weight:600;color:#5c5850}
 .caps{display:grid;gap:4rem}
 .cap h2{font-size:clamp(2.2rem,4.4vw,4.2rem)}
 .cap p{margin-top:1.3rem;font-size:clamp(1.12rem,1.5vw,1.3rem);line-height:1.75}
@@ -178,19 +177,16 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 .way-skin .art{position:absolute;inset:11%;opacity:.07;transition:opacity .6s var(--ease-out)}
 .way-skin[data-way-skin="cover"] .art{opacity:.3}
 .way-skin figcaption{position:absolute;inset-inline-start:1.2rem;bottom:1rem;font-weight:600}
-.way-skin .skin-note{bottom:auto;top:1rem}
 /* before / after: slots for the studio's own photos */
 .results{margin-top:var(--gap)}
 .results > p{margin-top:1rem;font-size:clamp(1.12rem,1.5vw,1.3rem);color:var(--bone-dim)}
 .pairs{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(1.6rem,4vh,2.6rem)}
 .pairs .slot{aspect-ratio:4/5;color:var(--bone-dim)}
-/* AI illustrations: each photo fills its 4:5 tile (the files are 4:5, nothing is stretched) and always carries its label */
+/* before/after illustrations: each photo fills its 4:5 tile (the files are 4:5, nothing is stretched) with only its "לפני" / "אחרי" tag on it */
 .ba{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--tone)}
 .ba img{display:block;width:100%;height:100%;object-fit:cover}
 .ba figcaption{position:absolute;inset:auto .8rem .8rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem}
-.ba figcaption strong,.ba .ai-note{background:var(--black);color:var(--bone);border-radius:999px;padding:.22rem .85rem;font-size:var(--t-s);line-height:1.5;white-space:nowrap}
-.ba figcaption strong{font-family:var(--sans);font-weight:700}
-.ba .ai-note{font-weight:600}
+.ba figcaption strong{background:var(--black);color:var(--bone);border-radius:999px;padding:.22rem .85rem;font-size:var(--t-s);line-height:1.5;white-space:nowrap;font-family:var(--sans);font-weight:700}
 
 /* ---------- 5 · price ---------- */
 .price{min-height:80svh;display:flex;flex-direction:column;justify-content:center}
@@ -337,7 +333,7 @@ html.js .score-card.in .score-fill{clip-path:inset(0 8.3% 0 0);transition:clip-p
   .pairs .slot{padding:.8rem}
   .ba{border-radius:20px}
   .ba figcaption{inset:auto .5rem .5rem;gap:.3rem}
-  .ba figcaption strong,.ba .ai-note{font-size:.8rem;padding:.16rem .6rem}
+  .ba figcaption strong{font-size:.8rem;padding:.16rem .6rem}
   .price{min-height:0}
   .price-row{flex-direction:column;align-items:stretch}
   .score-card{order:0;padding-block:2rem}
@@ -391,7 +387,7 @@ html.a11y-contrast{--tone:#000;--bone-2:#fff}
 html.a11y-contrast .hx2 .fade i{opacity:1!important}
 html.a11y-contrast .cell,html.a11y-contrast .seg,html.a11y-contrast .about-lic{outline:1px solid #fff}
 html.a11y-contrast .ch-bone .faq details,html.a11y-contrast .machine dl > div{outline:1px solid #000}
-html.a11y-contrast .skin-note,html.a11y-contrast .ch-bone .slot,html.a11y-contrast .shot-photo figcaption{color:#000}
+html.a11y-contrast .ch-bone .slot,html.a11y-contrast .shot-photo figcaption{color:#000}
 html.a11y-contrast .shot-photo{outline:1px solid #000}
 html.a11y-contrast .way-skin .art{opacity:.3}
 html.a11y-contrast .strip img{filter:none}
