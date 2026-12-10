@@ -370,6 +370,7 @@ html.js .score-card.in .score-fill{clip-path:inset(0 8.3% 0 0);transition:clip-p
 }
 /* very narrow phones (320px): the wide bar button's two lines still fit */
 @media (max-width:350px){
+  .btn{padding-inline:1.1rem;letter-spacing:.02em;font-size:1.06rem}   /* the first-screen button's label stays on one line */
   .mb-main{font-size:.98rem}
   .mb-sub{font-size:.72rem}
   .mobile-bar .mb-wa,html.studio-open .mobile-bar .mb-call{gap:.5rem;padding-inline:.35rem}
