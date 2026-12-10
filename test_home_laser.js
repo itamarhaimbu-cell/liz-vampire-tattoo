@@ -76,6 +76,10 @@ async function staticChecks() {
   check('section states the machine, the from-price and the free first consultation',
     text.includes('פיקו 4 מבית לומניס') && /החל מ־\s*₪\s*200 לטיפול/.test(text) && text.includes('ייעוץ ראשון חינם'), text);
   check('section has a button to /laser/', /<a class="btn[^"]*"[^>]*href="\/laser\/"/.test(sec), '');
+  check('section links the removal Instagram @liz_vampire_removal (new tab, noopener); the studio\'s own Instagram links are still on the page and all three are in the structured data',
+    /<a href="https:\/\/www\.instagram\.com\/liz_vampire_removal\/" target="_blank" rel="noopener">[^<]*<span dir="ltr">@liz_vampire_removal<\/span>/.test(sec) &&
+    (home.match(/href="https:\/\/www\.instagram\.com\/liz_vampire_tattoo_1"/g) || []).length === 2 && (home.match(/href="https:\/\/www\.instagram\.com\/dr_i_n_k_"/g) || []).length === 1 &&
+    /"https:\/\/www\.instagram\.com\/liz_vampire_tattoo_1",\s*"https:\/\/www\.instagram\.com\/dr_i_n_k_",\s*"https:\/\/www\.instagram\.com\/liz_vampire_removal"/.test(home), '');
   check('section: no photo, no video, no before/after, no Chinese-machine line, no full-removal promise',
     !/<img|<video|<picture/.test(sec) && !/לפני ואחרי|סיני|הסרה מלאה|העור נקי|נעלם|לגמרי|100%|מובטח/.test(text), text);
   check('chapters run 01–13 in order, laser is 06',

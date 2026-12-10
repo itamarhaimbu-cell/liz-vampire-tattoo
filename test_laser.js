@@ -143,7 +143,7 @@ async function pageChecks(engine, browser, view, reduce) {
       scene.on && scene.js && JSON.stringify(scene.seen) === '[0,1,2,3,4,4]' && +scene.inkEnd > 0 && +scene.inkEnd <= 0.1 && +scene.inkStart === 1 && Math.abs(scene.pinnedTop) <= 1 && scene.capMid >= 2,
       JSON.stringify(scene));
   }
-  check(tag + 'owner, 10 Dec: the two drawings carry no label, and the word המחשה is on the page once only (the line above the before/after grid)', scene.note === 0 && scene.wordCount === 1, JSON.stringify({ note: scene.note, count: scene.wordCount }));
+  check(tag + 'owner, 10 Dec: the two drawings carry no label, and the word המחשה is nowhere on the page (the before/after photos are real clients now)', scene.note === 0 && scene.wordCount === 0, JSON.stringify({ note: scene.note, count: scene.wordCount }));
 
   await walk(page);
   const body = await page.evaluate(() => {
@@ -151,19 +151,28 @@ async function pageChecks(engine, browser, view, reduce) {
     const slots = [...document.querySelectorAll('[data-photo-slot]')];
     const noAi = (t) => !/(^|[^A-Za-z])AI([^A-Za-z]|$)|בינה מלאכותית|נוצר[הו]? ב/.test(t); // owner, 10 Dec 2026: no image says how it was made
     const fileW = (i) => +(/-(\d+)\.\w+$/.exec(i.currentSrc) || [0, 0])[1]; // the chosen file's real pixel width (naturalWidth is density-corrected)
-    const imgs = [...document.querySelectorAll('img')].filter((i) => !i.closest('.strip')); // the strip drifts sideways: its lazy photos load as they come in
+    const imgs = [...document.querySelectorAll('img')].filter((i) => !i.closest('.strip') && !i.closest('[hidden]')); // the strip drifts sideways: its lazy photos load as they come in
     return {
       hiddenRv: [...document.querySelectorAll('.rv')].filter((el) => !el.closest('.when-open') && !el.classList.contains('when-open') && !vis(el)).map((el) => el.className + ':' + el.textContent.trim().slice(0, 20)),
       slots: slots.map((s) => s.getAttribute('data-photo-slot')),
-      // the four before/after tiles are illustrations: owner, 10 Dec 2026: nothing on the image but its לפני / אחרי tag, the alt only describes what is shown (no המחשה, no AI), and it is not stretched
-      ba: [...document.querySelectorAll('.pairs figure.ba')].map((f) => {
-        const i = f.querySelector('img'), b = i.getBoundingClientRect(), tag = f.querySelector('figcaption strong');
-        const ok = vis(f) && vis(tag) && /^(לפני|אחרי)$/.test(f.textContent.trim()) && noAi(i.alt) && !/המחשה|לא צילום/.test(i.alt) && /קעקוע/.test(i.alt) && /טיפולי לייזר/.test(i.alt) &&
-          i.loading === 'lazy' && i.naturalWidth > 0 &&
-          Math.abs(i.naturalWidth / i.naturalHeight - b.width / b.height) < 0.01 && fileW(i) >= Math.floor(b.width * devicePixelRatio) &&
-          /\.(avif|webp)$/.test(i.currentSrc);
-        return f.getAttribute('data-illustration') + (ok ? '' : '!' + JSON.stringify({ w: fileW(i), bw: b.width, bh: b.height, src: i.currentSrc }));
+      // before/after: real client photos, built from the one list in js/laser-results.js. Nothing on a picture but its לפני / אחרי tags,
+      // the alt says what is shown and the stage (no AI wording), the file is WebP, lazy, unstretched and sharp for this screen
+      res: [...document.querySelectorAll('.res-list > li:not([hidden])')].map((li) => {
+        const e = window.LaserResults.list.find((x) => x.id === li.getAttribute('data-id'));
+        const pics = [...li.querySelectorAll('img')], tags = [...li.querySelectorAll('.cmp-tag')].map((t) => t.textContent).join(',');
+        const bad = pics.filter((i) => {
+          const b = i.getBoundingClientRect(), max = Math.max(...e.widths);
+          return !(i.complete && i.naturalWidth > 0 && i.loading === 'lazy' && i.getAttribute('width') && i.getAttribute('height') && /\.webp$/.test(i.currentSrc) && /\/assets\/img\/laser\/results\//.test(i.currentSrc) &&
+            noAi(i.alt) && !/המחשה|לא צילום/.test(i.alt) && /קעקוע|כיתוב|כתף|גב|אמה|קרסול|בטן|יד/.test(i.alt) && /לפני טיפולי לייזר|אחרי|טיפול/.test(i.alt) &&
+            Math.abs(i.naturalWidth / i.naturalHeight - b.width / b.height) < 0.035 && fileW(i) >= Math.min(max, Math.floor(b.width * Math.min(devicePixelRatio, 2))));
+        }).map((i) => i.currentSrc.split('/').pop() + ' ' + fileW(i) + ' ' + Math.round(i.getBoundingClientRect().width) + 'x' + Math.round(i.getBoundingClientRect().height));
+        const stageText = [...li.querySelectorAll('.cmp-stage,.sbs-cell')].map((x) => x.textContent.trim()).join('|');
+        const ok = e && vis(li) && pics.length === 2 && bad.length === 0 && tags === 'לפני,אחרי' && /^(לפניאחרי|לפני\|אחרי)$/.test(stageText) &&
+          /לפני/.test(pics[0].alt) && /אחרי/.test(pics[1].alt);
+        return li.getAttribute('data-id') + (ok ? '' : '!' + JSON.stringify({ bad, tags, stageText }));
       }),
+      resCount: document.querySelectorAll('.res-list > li').length,
+      oldFiles: [...document.querySelectorAll('img,source')].filter((x) => /\/laser\/(before|after)-\d/.test((x.getAttribute('src') || '') + (x.getAttribute('srcset') || ''))).length,
       // the machine photo: whole, at its own proportions, sharp for this screen, with its caption
       machine: (() => {
         const f = document.querySelector('.machine figure.shot-photo'); if (!f) return { ok: false };
@@ -184,10 +193,10 @@ async function pageChecks(engine, browser, view, reduce) {
     };
   });
   check(tag + 'after scrolling the page, no text is left hidden', body.hiddenRv.length === 0, JSON.stringify(body.hiddenRv));
-  check(tag + 'no empty photo boxes left; before/after = 2 pairs of illustrations, no label on them (only the לפני / אחרי tag), alt only describes the picture, 4:5 unstretched, sharp, AVIF/WebP',
-    body.slots.length === 0 && JSON.stringify(body.ba) === '["before-1","after-1","before-2","after-2"]', JSON.stringify({ slots: body.slots, ba: body.ba }));
-  check(tag + 'the line above the grid is the one place that says the photos are illustrations, not studio clients, and real ones are coming; none of them is in the structured data',
-    body.resultsLine === 'התמונות כאן הן המחשה, ולא צילומים של לקוחות הסטודיו. תמונות אמיתיות של לקוחות יעלו לכאן בקרוב.' && /לא צילומים של לקוחות הסטודיו/.test(body.resultsLine) && /יעלו לכאן בקרוב/.test(body.resultsLine) && !body.ldHasImages, body.resultsLine);
+  check(tag + 'before/after = the studio\'s real client pairs from the one list: the first 5 show, WebP, lazy, unstretched, sharp, only the לפני / אחרי tags on a picture, plain alt texts; no illustration file is left',
+    body.slots.length === 0 && body.oldFiles === 0 && body.resCount === 15 && JSON.stringify(body.res) === '["shoulder-colour","shoulder-script","shoulder-gecko","lower-back-butterfly","back-fairy"]', JSON.stringify({ slots: body.slots, res: body.res, n: body.resCount, old: body.oldFiles }));
+  check(tag + 'the line above the grid says only what is true: results of the studio\'s clients; no promise, and the pictures are not in the structured data',
+    body.resultsLine === 'תוצאות של לקוחות הסטודיו.' && !body.ldHasImages, body.resultsLine);
   check(tag + 'machine photo: the PiQo4 picture from Lumenis, whole and undistorted inside its tile, sharp, lazy, captioned', body.machine.ok, JSON.stringify(body.machine));
   check(tag + 'every image loaded', body.badImgs.length === 0, JSON.stringify(body.badImgs));
   check(tag + 'studio photo strip: ' + (reduce ? 'still, and can be scrolled by hand to reach every photo' : 'drifts'), body.strip.first && (reduce ? !body.strip.on && body.strip.scroll : body.strip.on), JSON.stringify(body.strip));
@@ -274,6 +283,227 @@ async function pageChecks(engine, browser, view, reduce) {
   }
 
   check(tag + 'no console errors, no failed requests', log.errors.length === 0 && log.failed.length === 0, JSON.stringify(log));
+  await ctx.close();
+}
+
+// ---- the before/after results: the list, the compare control (mouse, finger, keyboard), the Instagram links, no layout shift ----
+const IG = 'https://www.instagram.com/liz_vampire_removal/';
+const RES_VIEW = {
+  320: { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+  390: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
+  1440: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
+  2560: { viewport: { width: 2560, height: 1300 }, deviceScaleFactor: 1 },
+};
+async function resultsChecks(engine, browser, w, reduce) {
+  const tag = `[${engine} ${w}px${reduce ? ' reduced-motion' : ''}] results: `;
+  const touch = w < 800;
+  const ctx = await browser.newContext(Object.assign({ locale: 'he-IL', reducedMotion: reduce ? 'reduce' : 'no-preference' }, RES_VIEW[w]));
+  await ctx.addInitScript('window.__studioNow = ' + CLOCK.tueNight + ';');
+  // layout shifts, where the browser reports them (Chromium)
+  await ctx.addInitScript(() => {
+    window.__cls = 0; window.__clsNodes = [];
+    try {
+      new PerformanceObserver((l) => l.getEntries().forEach((e) => {
+        if (e.hadRecentInput) return;
+        window.__cls += e.value;
+        (e.sources || []).forEach((s) => { const n = s.node && (s.node.nodeType === 1 ? s.node : s.node.parentElement); if (n) window.__clsNodes.push((n.className || n.tagName) + ''); });
+      })).observe({ type: 'layout-shift', buffered: true });
+    } catch (e) { window.__cls = -1; }
+  });
+  const log = { errors: [], failed: [], results: [], video: [] };
+  await ctx.route(/googletagmanager\.com|google-analytics\.com|doubleclick\.net|googleadservices\.com|google\.com\/(pagead|ccm|ads)|googlesyndication\.com/, (r) => r.fulfill({ status: 204, body: '' }).catch(() => {}));
+  await ctx.route(/\/x-(film|photo)[-.]/, (r) => r.fulfill({ status: 204, body: '' }).catch(() => {})); // the made-up entries of check 6
+  const page = await ctx.newPage();
+  page.on('console', (m) => { if (m.type() === 'error') log.errors.push(m.text()); });
+  page.on('pageerror', (e) => log.errors.push('pageerror: ' + e.message));
+  page.on('request', (r) => { if (/\/laser\/results\//.test(r.url())) log.results.push(r.url().split('/').pop()); if (/\.mp4/.test(r.url())) log.video.push(r.url()); });
+  page.on('requestfailed', (r) => { if (!/google|doubleclick/.test(r.url())) log.failed.push(r.url() + ' ' + (r.failure() || {}).errorText); });
+  page.on('response', (r) => { if (r.status() >= 400) log.failed.push(r.url() + ' ' + r.status()); });
+  await page.goto(BASE + '/laser/', { waitUntil: 'load' });
+  // every web-font face in first, so a late font swap (text re-wrapping anywhere on the page) is not mistaken for a shift caused by the pictures
+  await page.evaluate(async () => { if (!document.fonts) return; await Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))); await document.fonts.ready; });
+  await page.waitForTimeout(600);
+
+  // 1. built before anything is painted there, nothing loaded yet, and every box already has its final size
+  const geo = () => page.evaluate(() => {
+    const y = (el) => Math.round(el.getBoundingClientRect().top + scrollY);
+    return { price: y(document.getElementById('price')), contact: y(document.getElementById('contact')),
+      boxes: [...document.querySelectorAll('.res-list > li:not([hidden])')].map((li) => { const b = li.getBoundingClientRect(); return Math.round(b.width) + 'x' + Math.round(b.height); }).join(',') };
+  });
+  const first = await page.evaluate(() => {
+    const list = document.querySelector('[data-results]'), items = [...list.children], more = document.querySelector('[data-results-more]');
+    const shape = [...list.querySelectorAll('li:not([hidden]) .cmp-stage')].map((s) => { const b = s.getBoundingClientRect(); return +(b.width / b.height).toFixed(2); });
+    const cols = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+    const tops = [...list.querySelectorAll('li:not([hidden]) .cmp-stage')].map((s) => { const b = s.getBoundingClientRect(); return Math.round(b.top + scrollY) + ':' + Math.round(b.height); });
+    return { n: items.length, listN: window.LaserResults.list.length, shown: items.filter((li) => !li.hidden).length, more: !more.hidden && more.textContent.trim(), shape, cols, tops,
+      line: document.querySelector('#results > p').textContent, far: list.getBoundingClientRect().top > innerHeight,
+      ids: new Set(window.LaserResults.list.map((e) => e.id)).size };
+  });
+  const g0 = await geo();
+  const squareRows = first.cols === 3 ? new Set(first.tops.map((t) => t.split(':')[1])).size === 1 : true; // desktop: the wide card is exactly as high as the squares beside it
+  check(tag + 'the list builds 15 cards from 15 entries (unique ids), 5 show and the rest wait behind "עוד תוצאות"; nothing of it is downloaded before it is near the screen',
+    first.n === 15 && first.listN === 15 && first.ids === 15 && first.shown === 5 && first.more === 'עוד תוצאות' && first.far && log.results.length === 0, JSON.stringify({ first, loaded: log.results.length }));
+  check(tag + 'every card has its final size before its pictures load: squares 1:1, the wide card 2:1' + (first.cols === 3 ? ' and exactly as high as the squares in its row' : ''),
+    first.shape.every((r) => Math.abs(r - 1) < 0.02 || Math.abs(r - 2) < 0.08) && first.shape.filter((r) => r > 1.5).length === 1 && squareRows && first.cols === (w >= 821 ? 3 : w > 560 ? 2 : 1), JSON.stringify(first));
+
+  // 2. scroll through it: pictures load, nothing moves
+  await walk(page);
+  const g1 = await geo();
+  const cls = await page.evaluate(() => ({ v: window.__cls, nodes: window.__clsNodes.filter((n) => /res|cmp|sbs/.test(n)) }));
+  check(tag + 'no layout shift: the sections below and every card are where they were before the pictures loaded' + (cls.v >= 0 ? ', and the browser reports no shift from the results' : ''),
+    JSON.stringify(g0) === JSON.stringify(g1) && cls.nodes.length === 0, JSON.stringify({ g0, g1, cls }));
+
+  // 3. the compare control
+  const stage = page.locator('.res-list > li[data-id="shoulder-colour"] .cmp-stage');
+  await stage.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(250);
+  const state = () => stage.evaluate((el) => {
+    const fig = el.closest('figure'), h = el.querySelector('.cmp-handle'), after = el.querySelector('.cmp-after'), sb = el.getBoundingClientRect(), hb = h.getBoundingClientRect();
+    const clip = getComputedStyle(after).clipPath;
+    return { p: +fig.style.getPropertyValue('--p'), now: +h.getAttribute('aria-valuenow'), text: h.getAttribute('aria-valuetext'), handleAt: +(((hb.left + hb.width / 2) - sb.left) / sb.width * 100).toFixed(1),
+      clip, gliding: fig.classList.contains('is-gliding'), tr: getComputedStyle(after).transitionDuration, scrollY: Math.round(scrollY),
+      tagA: el.querySelector('.cmp-tag-a').classList.contains('is-off'), tagB: el.querySelector('.cmp-tag-b').classList.contains('is-off') };
+  });
+  const s0 = await state();
+  const box = await stage.boundingBox();
+  const X = (f) => box.x + box.width * f, Y = box.y + box.height * 0.4;
+  check(tag + 'starts half and half: the divider in the middle, "לפני" on the right, "אחרי" on the left, both tags showing',
+    s0.p === 50 && s0.now === 50 && Math.abs(s0.handleAt - 50) < 1 && !s0.tagA && !s0.tagB && /inset\(0(px)? 50% 0(px)? 0(px)?\)/.test(s0.clip) &&
+    await stage.evaluate((el) => { const b = el.querySelector('.cmp-tag-b').getBoundingClientRect(), a = el.querySelector('.cmp-tag-a').getBoundingClientRect(); return b.left > a.right && el.querySelector('.cmp-tag-b').textContent === 'לפני' && a.width > 0; }),
+    JSON.stringify(s0));
+
+  // keyboard
+  const handle = stage.locator('.cmp-handle');
+  await handle.focus();
+  const kb = {};
+  kb.focus = await handle.evaluate((el) => document.activeElement === el && el.tabIndex === 0 && el.getAttribute('role') === 'slider' && /לפני ואחרי/.test(el.getAttribute('aria-label')));
+  await page.keyboard.press('ArrowLeft'); kb.left = (await state()).p;
+  await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); kb.right = (await state()).p;
+  await page.keyboard.press('End'); kb.end = await state();
+  await page.keyboard.press('Home'); kb.home = await state();
+  await page.keyboard.press('PageUp'); kb.pgup = (await state()).p;
+  check(tag + 'keyboard: the divider is a slider you can tab to; arrows move it the way they point, Home / End go to the ends, the tag of a side that has closed goes away',
+    kb.focus && kb.left === 46 && kb.right === 54 && kb.end.p === 100 && kb.end.now === 100 && kb.end.tagB && !kb.end.tagA && kb.home.p === 0 && kb.home.tagA && !kb.home.tagB && kb.pgup === 20 && Math.abs(kb.home.handleAt) < 1,
+    JSON.stringify(kb));
+
+  if (!touch) {
+    // mouse: press = the divider comes to the pointer, drag follows it, even past the edge
+    await page.mouse.move(X(0.25), Y); await page.mouse.down();
+    const m1 = await state();
+    await page.mouse.move(X(0.6), Y, { steps: 6 }); const m2 = await state();
+    await page.mouse.move(X(0.8), Y + 30, { steps: 4 }); const m3 = await state();
+    await page.mouse.move(box.x + box.width + 80, Y, { steps: 3 }); const m4 = await state();
+    await page.mouse.up();
+    await page.mouse.move(X(0.3), Y); const m5 = await state(); // released: moving the mouse does nothing
+    check(tag + 'mouse: press and drag moves the divider with the pointer (25% → 60% → 80% → held at the edge), and it stops on release',
+      Math.abs(m1.p - 25) < 1 && Math.abs(m2.p - 60) < 1 && Math.abs(m3.p - 80) < 1 && m4.p === 100 && m5.p === 100 && Math.abs(m3.handleAt - 80) < 1.5 && m3.now === 80,
+      JSON.stringify({ m1: m1.p, m2: m2.p, m3: m3.p, m4: m4.p, m5: m5.p }));
+  } else {
+    // finger (pointer events, both engines): a sideways drag moves the divider, a tap sends it to the finger
+    const finger = (type, fx, dy) => stage.evaluate((el, a) => {
+      el.dispatchEvent(new PointerEvent(a.type, { pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, button: 0, buttons: a.type === 'pointerup' ? 0 : 1, clientX: a.x, clientY: a.y }));
+    }, { type, x: X(fx), y: Y + (dy || 0) });
+    await finger('pointerdown', 0.5); const f0 = await state();
+    await finger('pointermove', 0.45); await finger('pointermove', 0.3); const f1 = await state();
+    await finger('pointermove', 0.72); const f2 = await state();
+    await finger('pointerup', 0.72); await finger('pointermove', 0.2); const f3 = await state();
+    await finger('pointerdown', 0.35); await finger('pointerup', 0.35); const f4 = await state();
+    check(tag + 'finger: touching does not jump the divider, a sideways drag moves it with the finger (30% → 72%), it stops on release, and a tap sends it there',
+      f0.p === 20 && Math.abs(f1.p - 30) < 1 && Math.abs(f2.p - 72) < 1 && Math.abs(f3.p - 72) < 1 && Math.abs(f4.p - 35) < 1 && f4.gliding === !reduce,
+      JSON.stringify({ f0: f0.p, f1: f1.p, f2: f2.p, f3: f3.p, f4: f4.p, gliding: f4.gliding }));
+    check(tag + 'the picture lets the page scroll up and down under a finger (touch-action: pan-y) and cannot be selected or dragged out',
+      await stage.evaluate((el) => { const s = getComputedStyle(el); return s.touchAction === 'pan-y' && (s.userSelect === 'none' || s.webkitUserSelect === 'none') && getComputedStyle(el.querySelector('img')).pointerEvents === 'none'; }), '');
+    if (engine === 'chromium') {
+      // real touches through the browser's own input pipeline: sideways = the divider, up/down = the page
+      const cdp = await ctx.newCDPSession(page);
+      const tp = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(y), id: 1 }] });
+      await stage.evaluate((el) => el.closest('figure').__set(50));
+      const before = await state();
+      await tp('touchStart', X(0.5), Y);
+      for (let i = 1; i <= 8; i++) { await tp('touchMove', X(0.5 + 0.03 * i), Y); await page.waitForTimeout(16); }
+      await tp('touchEnd'); await page.waitForTimeout(150);
+      const side = await state();
+      await stage.evaluate((el) => el.closest('figure').__set(50));
+      await tp('touchStart', X(0.5), Y + 60);
+      for (let i = 1; i <= 8; i++) { await tp('touchMove', X(0.5), Y + 60 - 14 * i); await page.waitForTimeout(16); }
+      await tp('touchEnd'); await page.waitForTimeout(500);
+      const vert = await state();
+      check(tag + 'real touch: a sideways swipe moves the divider and the page stays put; an upward swipe scrolls the page and leaves the divider alone',
+        side.p > 65 && side.scrollY === before.scrollY && vert.scrollY > before.scrollY + 40 && vert.p === 50, JSON.stringify({ before: before.scrollY, sideP: side.p, sideY: side.scrollY, vertY: vert.scrollY, vertP: vert.p }));
+      await stage.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    }
+  }
+  if (reduce) {
+    const r = await state();
+    check(tag + 'reduced motion: the divider never glides (no transition on the picture or the handle)', !r.gliding && /^0s/.test(r.tr), JSON.stringify({ g: r.gliding, tr: r.tr }));
+  }
+
+  // 4. "עוד תוצאות": the rest opens, the keyboard goes on from the first new card, every picture loads sharp
+  const more = page.locator('[data-results-more]');
+  await more.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  if (touch) await more.tap(); else await more.click();
+  await walk(page);
+  const all = await page.evaluate(() => {
+    const fileW = (i) => +(/-(\d+)\.\w+$/.exec(i.currentSrc) || [0, 0])[1];
+    const list = document.querySelector('[data-results]');
+    const bad = [...list.querySelectorAll('img')].filter((i) => {
+      const e = window.LaserResults.list.find((x) => x.id === i.closest('li').getAttribute('data-id')), b = i.getBoundingClientRect();
+      return !(i.complete && i.naturalWidth > 0 && /\.webp$/.test(i.currentSrc) && fileW(i) >= Math.min(Math.max(...e.widths), Math.floor(b.width * Math.min(devicePixelRatio, 2))) && Math.abs(i.naturalWidth / i.naturalHeight - b.width / b.height) < 0.035);
+    }).map((i) => i.currentSrc.split('/').pop());
+    const a = document.activeElement;
+    return { shown: [...list.children].filter((li) => !li.hidden && li.getBoundingClientRect().height > 0).length, moreHidden: document.querySelector('[data-results-more]').hidden, bad,
+      focus: a && a.closest('li') ? a.closest('li').getAttribute('data-id') + '/' + a.className : String(a && a.tagName),
+      side: (() => { const c = [...list.querySelectorAll('.res-side .sbs-cell')].map((x) => x.getBoundingClientRect()); return c.length === 2 && c[0].left > c[1].right && Math.abs(c[0].width - c[0].height) < 2 && list.querySelector('.res-side .sbs-cell').textContent === 'לפני'; })(),
+      texts: [...list.querySelectorAll('.cmp-stage,.sbs-cell')].map((x) => x.textContent.trim()).filter((t) => !/^(לפניאחרי|לפני|אחרי)$/.test(t)),
+      notes: [...list.querySelectorAll('.res-note')].map((n) => n.textContent).filter((t) => /מובטח|100%|לגמרי|לחלוטין|תמיד|כל קעקוע/.test(t)),
+      overflow: document.documentElement.scrollWidth - innerWidth };
+  });
+  check(tag + 'after "עוד תוצאות": all 15 show, the button is gone, focus is on the first new card, every picture loaded sharp and unstretched; the side-by-side pair has "לפני" on the right',
+    all.shown === 15 && all.moreHidden && all.bad.length === 0 && /^forearm-kiwi\/cmp-handle/.test(all.focus) && all.side, JSON.stringify(all));
+  check(tag + 'no text on any picture besides the לפני / אחרי tags; no note promises a full removal; no sideways scroll', all.texts.length === 0 && all.notes.length === 0 && all.overflow <= 0, JSON.stringify(all));
+
+  // 5. the removal Instagram: under the results, in the contact block, in the footer
+  const ig = await page.evaluate((IG) => {
+    const links = [...document.querySelectorAll('a[href="' + IG + '"]')];
+    const vis = (el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height >= 44; };
+    return { n: links.length, where: links.map((a) => a.closest('.res-actions') ? 'results' : a.closest('#contact') ? 'contact' : a.closest('footer') ? 'footer' : '?').join(','),
+      ok: links.every((a) => a.target === '_blank' && /noopener/.test(a.rel) && vis(a) && /נפתח בחלון חדש/.test(a.textContent)),
+      text: links[0] && links[0].textContent.replace(/\s+/g, ' ').trim(), handle: links.every((a) => /@liz_vampire_removal/.test(a.textContent)),
+      under: links[0] && links[0].getBoundingClientRect().top > document.querySelector('[data-results]').getBoundingClientRect().bottom,
+      any: [...document.querySelectorAll('a[href*="instagram.com"]')].length };
+  }, IG);
+  check(tag + 'the removal Instagram @liz_vampire_removal is linked under the results ("עוד תוצאות באינסטגרם"), in the contact block and in the footer; each opens in a new tab and is a full-size target',
+    ig.n === 3 && ig.where === 'results,contact,footer' && ig.ok && ig.handle && ig.under && /^עוד תוצאות באינסטגרם/.test(ig.text), JSON.stringify(ig));
+
+  // 6. later additions: a photo and a short film are one entry each
+  const later = await page.evaluate(() => {
+    const box = document.createElement('ul'); // not in the page: nothing is fetched
+    const v = window.LaserResults.item({ id: 'x-film', kind: 'video', shape: 'tall', widths: [480, 800], alt: 'סרטון קצר של טיפול לייזר בסטודיו', note: 'טיפול' });
+    const ph = window.LaserResults.item({ id: 'x-photo', kind: 'photo', shape: 'sq', widths: [480, 800], alt: 'קעקוע אחרי טיפול' });
+    box.appendChild(v); box.appendChild(ph);
+    const vid = v.querySelector('video'), img = ph.querySelector('img');
+    return { muted: vid.muted && vid.hasAttribute('muted'), inline: vid.playsInline || vid.hasAttribute('playsinline'), loop: vid.loop, preload: vid.preload, src: vid.getAttribute('src'), data: vid.getAttribute('data-src'),
+      poster: vid.getAttribute('poster'), label: vid.getAttribute('aria-label'), note: v.querySelector('.res-note').textContent, cls: v.className,
+      img: img.getAttribute('srcset'), lazy: img.loading, wh: img.getAttribute('width') + 'x' + img.getAttribute('height') };
+  });
+  check(tag + 'a film entry gives a muted, inline, looping video with a poster that fetches nothing until it is in view; a photo entry gives one lazy picture',
+    later.muted && later.inline && later.loop && later.preload === 'none' && later.src === null && later.data === '/assets/video/laser/x-film.mp4' && later.poster === '/assets/img/laser/results/x-film-800.webp' &&
+    later.label && later.note === 'טיפול' && /res-video/.test(later.cls) && /x-photo-480\.webp 480w, .*x-photo-800\.webp 800w/.test(later.img) && later.lazy === 'lazy' && later.wh === '800x800' && log.video.length === 0, JSON.stringify(later));
+
+  if (!reduce) {
+    await page.evaluate(AXE);
+    const axe = await page.evaluate(async () => {
+      const r = await window.axe.run({ include: ['#results'] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+      return r.violations.map((v) => v.id + ':' + v.nodes.length);
+    });
+    check(tag + 'accessibility (axe, WCAG 2.1 AA): no violations in the results', axe.length === 0, JSON.stringify(axe));
+  }
+  if (SHOTS) {
+    await page.evaluate(() => document.getElementById('results').scrollIntoView());
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(SHOTS, `results-${w}-${engine}${reduce ? '-reduced' : ''}.png`) });
+  }
+  check(tag + 'no console errors, no failed requests', log.errors.length === 0 && log.failed.length === 0, JSON.stringify(log.errors.concat(log.failed)));
   await ctx.close();
 }
 
@@ -514,6 +744,9 @@ async function siteChecks() {
     await widthSweep(engine, browser);
     await pageChecks(engine, browser, 'small', false);
     await pageChecks(engine, browser, 'small', true);
+    for (const w of [320, 390, 1440, 2560]) await resultsChecks(engine, browser, w, false);
+    await resultsChecks(engine, browser, 390, true);
+    await resultsChecks(engine, browser, 1440, true);
     for (const view of ['phone', 'desktop']) {
       await pageChecks(engine, browser, view, false);
       await pageChecks(engine, browser, view, true);

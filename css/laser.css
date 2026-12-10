@@ -179,16 +179,49 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 .way-skin .art{position:absolute;inset:11%;opacity:.07;transition:opacity .6s var(--ease-out)}
 .way-skin[data-way-skin="cover"] .art{opacity:.3}
 .way-skin figcaption{position:absolute;inset-inline-start:1.2rem;bottom:1rem;font-weight:400}
-/* before / after: slots for the studio's own photos */
+/* before / after: the studio's own clients. The cards are built by js/laser-results.js from its one list. */
 .results{margin-top:var(--gap)}
 .results > p{margin-top:1rem;font-size:clamp(1.12rem,1.5vw,1.3rem);color:var(--bone-dim)}
-.pairs{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(1.6rem,4vh,2.6rem)}
-.pairs .slot{aspect-ratio:4/5;color:var(--bone-dim)}
-/* before/after illustrations: each photo fills its 4:5 tile (the files are 4:5, nothing is stretched) with only its "לפני" / "אחרי" tag on it */
-.ba{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--tone)}
-.ba img{display:block;width:100%;height:100%;object-fit:cover}
-.ba figcaption{position:absolute;inset:auto .8rem .8rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem}
-.ba figcaption strong{background:var(--black);color:var(--bone);border-radius:999px;padding:.22rem .85rem;font-size:var(--t-s);line-height:1.5;white-space:nowrap;font-family:var(--sans);font-weight:700}
+.res-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:8px;margin-top:clamp(1.6rem,4vh,2.6rem);container-type:inline-size}
+.res{min-width:0}
+.res[hidden]{display:none}
+.res-span2{grid-column:span 2}
+.res figure{margin:0}
+/* compare: the after picture lies over the before picture and is cut at the divider (--p = % of the width, from the left, that shows "after") */
+.cmp-stage,.sbs-cell,.one-cell{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.res-wide .cmp-stage,.res-wide .one-cell{aspect-ratio:2/1}
+.res-tall .one-cell{aspect-ratio:4/5}
+.cmp-stage{touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.cmp-stage img,.sbs-cell img,.one-cell img,.one-cell video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.cmp-stage img{pointer-events:none;-webkit-user-drag:none}
+.cmp-after{clip-path:inset(0 calc(100% - var(--p,50) * 1%) 0 0)}
+.cmp-handle{position:absolute;top:0;bottom:0;left:calc(var(--p,50) * 1%);width:48px;margin-left:-24px;display:grid;place-items:center;outline:0}
+.cmp-line{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--bone);box-shadow:0 0 0 1px rgba(6,6,6,.28)}
+.cmp-knob{position:relative;width:44px;height:44px;border-radius:50%;background:var(--bone);color:var(--black);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.cmp-knob svg{width:22px;height:22px}
+.cmp-handle:focus-visible .cmp-knob{outline:3px solid var(--bone);outline-offset:3px;box-shadow:0 0 0 3px var(--black)}
+.is-gliding .cmp-after{transition:clip-path .28s var(--ease-out)}
+.is-gliding .cmp-handle{transition:left .28s var(--ease-out)}
+.cmp-tag{position:absolute;bottom:.8rem;background:var(--black);color:var(--bone);border-radius:999px;padding:.22rem .85rem;font-size:var(--t-s);line-height:1.5;white-space:nowrap;font-weight:700;pointer-events:none;transition:opacity .2s}
+.cmp-tag-b{right:.8rem}
+.cmp-tag-a{left:.8rem}
+.cmp-tag.is-off{opacity:0}
+/* side by side: two squares, "לפני" on the right */
+.sbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;direction:rtl}
+.sbs .res-note{grid-column:1 / -1;margin-top:calc(.6rem - 8px)}
+.res-note{margin-top:.6rem;padding-inline:.5rem;font-size:var(--t-s);line-height:1.5;color:var(--bone-dim)}
+.res-actions{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.8rem;margin-top:clamp(1.6rem,4vh,2.4rem)}
+.results > .res-actions{margin-top:clamp(1.6rem,4vh,2.4rem)}
+.res-more{border:0;cursor:pointer;font-family:inherit}
+.res-more[hidden]{display:none}
+.res-ig{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.2rem .7rem;min-height:48px;color:var(--bone);font-weight:600}
+.res-ig-h{font-weight:400;color:var(--bone-dim)}
+/* a wide card beside a square one: exactly as high as the square (the list is the container: three columns, two 8px gaps) */
+@supports (height:1cqw){
+  @media (min-width:821px){
+    .res-wide .cmp-stage,.res-wide .one-cell{aspect-ratio:auto;height:calc((100cqw - 16px) / 3)}
+  }
+}
 
 /* ---------- 5 · price ---------- */
 .price{min-height:80svh;display:flex;flex-direction:column;justify-content:center}
@@ -332,11 +365,11 @@ html.js .score-card.in .score-fill{clip-path:inset(0 8.3% 0 0);transition:clip-p
   .seg{display:flex}
   .seg button{flex:1 1 0;padding-inline:.6rem}
   .way-copy{min-height:11.5em}
-  .pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pairs .slot{padding:.8rem}
-  .ba{border-radius:20px}
-  .ba figcaption{inset:auto .5rem .5rem;gap:.3rem}
-  .ba figcaption strong{font-size:.8rem;padding:.16rem .6rem}
+  .res-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cmp-stage,.sbs-cell,.one-cell{border-radius:20px}
+  .cmp-tag{bottom:.6rem;font-size:.86rem;padding:.18rem .7rem}
+  .cmp-tag-b{right:.6rem}
+  .cmp-tag-a{left:.6rem}
   .price{min-height:0}
   .price-row{flex-direction:column;align-items:stretch}
   .score-card{order:0;padding-block:2rem}
@@ -349,6 +382,10 @@ html.js .score-card.in .score-fill{clip-path:inset(0 8.3% 0 0);transition:clip-p
   .cell-cta{min-height:84px;font-size:1.15rem}
 }
 @media (max-width:560px){
+  .res-list{grid-template-columns:minmax(0,1fr)}
+  .res-span2{grid-column:auto}
+  .res-actions{flex-direction:column;align-items:stretch;text-align:center}
+  .res-ig{justify-content:center}
   .hx2 h1{font-size:min(21vw,12svh)}
   .hx2 h1 .w1,.hx2 h1 .w2{display:block}
 }
@@ -403,5 +440,5 @@ html.a11y-still .strip li[aria-hidden]{display:none}
   .strip{overflow-x:auto}
   .strip li[aria-hidden]{display:none}
   .strip ul{animation:none}
-  .btn,.faq summary::after,.cap,.way-skin .art,.seg button,.top{transition:none}
+  .btn,.faq summary::after,.cap,.way-skin .art,.seg button,.top,.cmp-tag,.is-gliding .cmp-after,.is-gliding .cmp-handle{transition:none}
 }
