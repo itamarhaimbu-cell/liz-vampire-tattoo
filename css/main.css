@@ -433,11 +433,18 @@ address{font-style:normal;color:var(--bone-dim);font-size:1.1rem}
 address p{margin-bottom:.6rem}
 address a{border-bottom:1px solid var(--line);transition:border-color .3s}
 address a:hover{border-color:var(--bone)}
-.map-wrap{aspect-ratio:4/3;background:var(--ink)}
-.map-wrap iframe{
-  width:100%;height:100%;border:0;
-  filter:grayscale(1) invert(0.92) contrast(0.9) brightness(0.9);
+/* the map is a drawing (SVG from OpenStreetMap data): sharp at any size, nothing embedded. It links to Google Maps. */
+.map-col{min-width:0}
+.map-wrap{aspect-ratio:4/3;background:#141413;border:1px solid var(--line);overflow:hidden}
+.map-wrap a,.map-wrap picture{display:block;height:100%}
+.map-wrap img{width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+.map-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6rem;margin-top:.6rem;font-size:1.05rem;color:var(--bone-dim)}
+.map-links a{
+  display:inline-flex;align-items:center;min-height:44px;
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.35em;transition:text-decoration-color .3s;
 }
+.map-links a:hover{text-decoration-color:var(--bone)}
+.map-credit{margin-inline-start:auto;font-size:.9rem;color:var(--gray)}
 
 /* ---------- footer ---------- */
 footer{
