@@ -176,7 +176,7 @@ async function sectionChecks(engine, browser, view, mode) {
   check(tag + 'axe: no violations in the section', axe.length === 0, axe.join(' | '));
   // the button goes to the laser page
   await Promise.all([page.waitForURL(/\/laser\/$/, { timeout: 15000 }), page.click('#laser .laser-btn')]);
-  check(tag + 'the button opens /laser/ (its H1 is there)', (await page.locator('h1').getAttribute('aria-label')) === 'הסרת קעקועים בלייזר בראשון לציון', page.url());
+  check(tag + 'the button opens /laser/ (its H1 is there)', (await page.locator('h1').textContent()).trim() === 'הסרת קעקועים בלייזר בראשון לציון', page.url());
   check(tag + 'no console errors, no failed requests', log.errors.length === 0 && log.failed.length === 0, JSON.stringify(log));
   await ctx.close();
   return lowgpu;

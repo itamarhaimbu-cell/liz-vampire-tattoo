@@ -6,7 +6,7 @@
 <title>הסרת קעקועים בלייזר בראשון לציון — ליז ואמפייר טאטו</title>
 <meta name="description" content="הסרת קעקועים בלייזר בראשון לציון, בסטודיו שמקעקע מאז 1996. מכשיר פיקו 4 מבית לומניס, החל מ-200 ₪ לטיפול, ייעוץ ראשון חינם. הרצל 91.">
 <link rel="canonical" href="https://lizvampiretattoo.com/laser/">
-<meta name="theme-color" content="#060606">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="ליז ואמפייר טאטו">
@@ -150,14 +150,21 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- the same faces, weights and loading as the homepage: fonts load without blocking the first paint -->
-<link id="fontcss" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Metamorphous&family=Assistant:wght@200;300;400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Metamorphous&family=Assistant:wght@200;300;400;600;700&display=swap"></noscript>
+<link rel="preload" as="image" type="image/avif" href="/assets/img/laser/treatment-1100.avif" imagesrcset="/assets/img/laser/treatment-640.avif 640w, /assets/img/laser/treatment-1100.avif 1100w, /assets/img/laser/treatment-1792.avif 1792w" imagesizes="54vw" media="(min-width:900px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&amp;family=Assistant:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&amp;family=Assistant:wght@400;600;700&amp;display=swap"></noscript>
 <link rel="stylesheet" href="/css/common.css">
 <link rel="stylesheet" href="/css/laser.css">
 <script src="/js/common.js"></script>
-<script src="/js/laser.js"></script>
-<script src="/js/laser-results.js"></script>
+<script>
+/* motion is allowed: mark it before the first paint, so nothing flashes. If the page script never arrives, everything shows. */
+(function(d){var r=d.documentElement,q=/[?&]lowgpu\b/.test(location.search),c=navigator.connection||{};
+r.classList.add('bar-wait');if(q||(navigator.deviceMemory&&navigator.deviceMemory<=2)||c.saveData)r.classList.add('lowgpu');
+if(!r.classList.contains('a11y-still')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+r.classList.add('js');setTimeout(function(){if(!window.__rd)r.classList.remove('js')},3000)}
+setTimeout(function(){if(!window.__rd)r.classList.remove('bar-wait')},3000);})(document);
+</script>
+<script src="/js/laser.js" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
@@ -171,6 +178,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
   <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+  <symbol id="i-star5" viewBox="0 0 120 24"><path id="s1" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/><use href="#s1" x="24"/><use href="#s1" x="48"/><use href="#s1" x="72"/><use href="#s1" x="96"/></symbol>
 </svg>
 
 <header class="top">
@@ -184,203 +192,251 @@
   </nav>
 </header>
 
-<!-- LASER LEADS: every call and WhatsApp link on this page goes to 054-226-4377 (not the studio landline). -->
+<!-- One half of the screen is a photo that stays in place, the other half is the reading column.
+     In the first half the picture follows the section being read; in the second it is the studio photo and never changes
+     (owner, 10 Dec).
+     On a phone every section carries its own picture.
+     LASER LEADS: every call and WhatsApp link goes to 054-226-4377. -->
 <main id="main" tabindex="-1">
 
-<!-- ============ 1 · BLACK · first screen ============ -->
-<section class="ch ch-black hx hx2" id="top" data-rv>
-  <h1 class="rv" aria-label="הסרת קעקועים בלייזר בראשון לציון"><span class="w1">הסרת</span> <span class="w2 fade"><i style="--o:1;--k:0">ק</i><i style="--o:0.84;--k:1">ע</i><i style="--o:0.66;--k:2">ק</i><i style="--o:0.48;--k:3">ו</i><i style="--o:0.33;--k:4">ע</i><i style="--o:0.21;--k:5">י</i><i style="--o:0.14;--k:6">ם</i></span> <span class="l2">בלייזר</span> <span class="loc">בראשון לציון</span></h1>
-  <p class="lede rv">בסטודיו שמקעקע מאז&nbsp;1996. מכשיר פיקו&nbsp;4 מבית לומניס, ייעוץ ראשון חינם, הרצל&nbsp;91.</p>
-  <div class="cta rv">
-    <a class="btn when-closed" href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>שלחו וואטסאפ לייעוץ חינם</span><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
-    <a class="btn when-open" href="tel:0542264377"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>התקשרו לייעוץ חינם</span></a>
-    <p class="cta-alt"><span class="when-closed">או התקשרו: <a href="tel:0542264377"><span dir="ltr">054-226-4377</span></a></span><span class="when-open">או שלחו <a href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בוואטסאפ)</span></a></span> · <span dir="ltr">4.6★</span> ב־244 ביקורות בגוגל</p>
-  </div>
-</section>
+<!-- ============ first half of the page: the reading column and its fixed picture ============ -->
+<div class="split" data-split>
+  <div class="col">
 
-<!-- ============ 2 · BLACK · the scene: the laser bar passes over the drawing, once per treatment ============
-     The fading tattoo is a drawing; it carries no label (owner, 10 Dec 2026). -->
-<section class="ch ch-black scene-wrap" id="how" data-scene aria-label="איך מסירים קעקוע בלייזר">
-  <div class="scene">
-    <div class="skin" aria-hidden="true">
-      <div class="art art-below" data-mandala></div>
-      <div class="art art-above" data-mandala></div>
-      <div class="beam"></div>
-    </div>
-    <div class="caps">
-      <div class="cap is-on" data-cap>
-        <h2>איך מסירים קעקוע בלייזר</h2>
-        <p>גללו וראו מה קורה לדיו, טיפול אחרי טיפול.</p>
+    <!-- 1 · first screen (the owner's wording, 10 Dec: the button comes before the four facts) -->
+    <section class="sec hero" id="top" data-stage="0">
+      <h1>הסרת קעקועים בלייזר בראשון לציון</h1>
+      <p class="big">יש לכם קעקוע שכבר לא&nbsp;מתאים?</p>
+      <p class="lead">תגיעו לייעוץ בחינם, ומשם נחליט ביחד.</p>
+      <p class="where">ליז ואמפייר טאטו, הרצל&nbsp;91, ראשון לציון.</p>
+      <div class="cta" data-hero-cta>
+        <a class="btn when-closed" href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>קבעו ייעוץ חינם בוואטסאפ</span><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
+        <a class="btn when-open" href="tel:0542264377"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>קבעו ייעוץ חינם בטלפון</span></a>
+        <p class="cta-alt"><span class="when-closed">או חייגו - <a href="tel:0542264377"><span dir="ltr">054-226-4377</span></a></span><span class="when-open">או שלחו <a href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בוואטסאפ)</span></a> - <span dir="ltr">054-226-4377</span></span></p>
       </div>
-      <div class="cap" data-cap>
-        <h2>הלייזר מפרק את הדיו</h2>
-        <p>פולסים קצרים של אור פוגעים בדיו ומפרקים אותו לחלקיקים זעירים. הטיפול עצמו קצר, והמשך שלו תלוי בגודל הקעקוע.</p>
-      </div>
-      <div class="cap" data-cap>
-        <h2>הגוף מפנה את השאר</h2>
-        <p>בין טיפול לטיפול מחכים כחודש וחצי. בזמן הזה הגוף מסלק את החלקיקים, והקעקוע מתבהר.</p>
-      </div>
-      <div class="cap" data-cap>
-        <h2>כל טיפול מבהיר עוד</h2>
-        <p>לרוב צריך 6 עד 8 טיפולים. המספר המדויק תלוי בקעקוע, ובייעוץ תקבלו הערכה כנה לפני שמתחילים.</p>
-      </div>
-      <div class="cap" data-cap>
-        <h2>הקעקוע דוהה מטיפול לטיפול</h2>
-        <p>הסרת הקעקוע, או הבהרה שמכינה את העור לקעקוע חדש. מתחילים בייעוץ חינם.</p>
-        <div class="cta">
-          <a class="btn when-closed" href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>שלחו תמונה של הקעקוע</span><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
-          <a class="btn when-open" href="tel:0542264377"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>התקשרו לייעוץ חינם</span></a>
+      <ul class="facts">
+        <li>מסירים את כל צבעי הדיו.</li>
+        <li>מטפלים מגיל 16.</li>
+        <li>טיפול עולה החל מ־<span dir="ltr">₪200</span>, לפי הגודל והסוג.</li>
+        <li>לסטודיו רישיון משרד הבריאות.</li>
+      </ul>
+      <figure class="inl inl-hero">
+        <picture><source type="image/avif" srcset="/assets/img/laser/treatment-640.avif 640w, /assets/img/laser/treatment-1100.avif 1100w, /assets/img/laser/treatment-1792.avif 1792w" sizes="(max-width:599px) 92vw, 94vw"><source type="image/webp" srcset="/assets/img/laser/treatment-640.webp 640w, /assets/img/laser/treatment-1100.webp 1100w, /assets/img/laser/treatment-1792.webp 1792w" sizes="(max-width:599px) 92vw, 94vw"><img src="/assets/img/laser/treatment-1100.jpg" width="1792" height="2230" loading="lazy" decoding="async" alt="טיפול הסרת קעקוע בלייזר בחדר בהיר: ידית הלייזר מעל קעקוע סנונית על האמה"></picture>
+      </figure>
+    </section>
+
+    <!-- 2 · how it works: three short explanations, then the whole course on one slip -->
+    <section class="sec how" id="how" data-rv>
+      <h2 class="rv">איך מסירים קעקוע בלייזר</h2>
+      <figure class="inl inl-draw rv" aria-hidden="true">
+        <div class="tone" style="--ink:1" data-mandala></div>
+        <div class="tone" style="--ink:.6" data-mandala></div>
+        <div class="tone" style="--ink:.32" data-mandala></div>
+        <div class="tone" style="--ink:.14" data-mandala></div>
+      </figure>
+      <div class="steps">
+        <div class="step rv" data-stage="1" data-level="0">
+          <h3>הלייזר מפרק את הדיו</h3>
+          <p>פולסים קצרים של אור פוגעים בדיו ומפרקים אותו לחלקיקים זעירים. הטיפול עצמו קצר, והמשך שלו תלוי בגודל הקעקוע.</p>
+        </div>
+        <div class="step rv" data-stage="1" data-level="1">
+          <h3>הגוף מפנה את השאר</h3>
+          <p>בין טיפול לטיפול מחכים כחודש וחצי. בזמן הזה הגוף מסלק את החלקיקים, והקעקוע מתבהר.</p>
+        </div>
+        <div class="step rv" data-stage="1" data-level="2">
+          <h3>כל טיפול מבהיר עוד</h3>
+          <p>לרוב צריך 6 עד 8 טיפולים. המספר המדויק תלוי בקעקוע, ובייעוץ תקבלו הערכה כנה לפני שמתחילים.</p>
         </div>
       </div>
-      <ol class="ticks" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
-    </div>
-  </div>
-</section>
+      <div class="slip rv" data-stage="1" data-level="3">
+        <h3>הקעקוע דוהה מטיפול לטיפול</h3>
+        <dl>
+          <div><dt>ייעוץ ראשון</dt><dd>חינם</dd></div>
+          <div><dt>קרם אלחוש</dt><dd>כחצי שעה לפני</dd></div>
+          <div><dt>הטיפול עצמו</dt><dd>קצר, לפי הגודל</dd></div>
+          <div><dt>בין טיפול לטיפול</dt><dd>כחודש וחצי</dd></div>
+        </dl>
+        <p class="slip-end">לרוב 6 עד 8 טיפולים</p>
+      </div>
+      <p class="after-slip rv">הסרת הקעקוע, או הבהרה שמכינה את העור לקעקוע חדש. מתחילים בייעוץ חינם.</p>
+    </section>
 
-<!-- ============ 3 · BONE · the machine ============ -->
-<section class="ch ch-bone machine" id="machine" data-rv>
-  <h2 class="rv">המכשיר: פיקו&nbsp;4 מבית לומניס</h2>
-  <div class="machine-grid">
-    <!-- MACHINE PHOTO: Lumenis's own product image of the PiQo4 (lumenis.com), cut out on a transparent ground.
-         When the studio has its own photo or a short film of the machine / a treatment, it can replace this one. -->
-    <figure class="shot shot-photo rv">
-      <picture>
-        <source type="image/avif" srcset="/assets/img/laser/piqo4-325.avif 325w, /assets/img/laser/piqo4-650.avif 650w" sizes="(max-width:820px) 44vw, 17vw">
-        <source type="image/webp" srcset="/assets/img/laser/piqo4-325.webp 325w, /assets/img/laser/piqo4-650.webp 650w" sizes="(max-width:820px) 44vw, 17vw">
-        <img src="/assets/img/laser/piqo4-650.png" width="650" height="1520" loading="lazy" decoding="async" alt="מכשיר הלייזר פיקו 4 של לומניס: גוף לבן על גלגלים, מסך מגע, זרוע מפרקית וידית טיפול. תמונת יצרן.">
-      </picture>
-      <figcaption>פיקו&nbsp;4 מבית לומניס · תמונת יצרן</figcaption>
-    </figure>
-    <div class="machine-facts">
-      <p class="rv">לא כל לייזר מסיר קעקועים באותה רמה. בסטודיו עובדים עם <strong>פיקו&nbsp;4 מבית לומניס</strong>: לייזר פיקו, מכשיר ישראלי.</p>
-      <dl>
+    <!-- 3 · the machine -->
+    <section class="sec machine" id="machine" data-stage="2" data-rv>
+      <h2 class="rv">המכשיר: פיקו&nbsp;4 מבית לומניס</h2>
+      <!-- MACHINE PHOTO: Lumenis's own product image of the PiQo4, cut out. Replace with the studio's own photo when there is one. -->
+      <figure class="inl inl-machine rv">
+        <picture><source type="image/avif" srcset="/assets/img/laser/piqo4-325.avif 325w, /assets/img/laser/piqo4-650.avif 650w, /assets/img/laser/piqo4-1300.avif 1300w" sizes="(max-width:599px) 32vw, 22vw"><source type="image/webp" srcset="/assets/img/laser/piqo4-325.webp 325w, /assets/img/laser/piqo4-650.webp 650w, /assets/img/laser/piqo4-1300.webp 1300w" sizes="(max-width:599px) 32vw, 22vw"><img src="/assets/img/laser/piqo4-650.png" width="650" height="1520" loading="lazy" decoding="async" alt="מכשיר הלייזר פיקו 4 של לומניס: גוף לבן על גלגלים, מסך מגע, זרוע מפרקית וידית טיפול. תמונת יצרן."></picture>
+      </figure>
+      <p class="lede rv">לא כל לייזר מסיר קעקועים באותה רמה. בסטודיו עובדים עם <strong>פיקו&nbsp;4 מבית לומניס</strong>: לייזר פיקו, מכשיר ישראלי.</p>
+      <dl class="rows">
         <div class="rv"><dt>כל צבעי הדיו</dt><dd>המכשיר מסיר היטב את כל צבעי הדיו, לא רק שחור.</dd></div>
         <div class="rv"><dt>קרם אלחוש לפני הטיפול</dt><dd>קרם אלחוש בהכנת רוקחים (18%), שנמרח כחצי שעה לפני הטיפול.</dd></div>
         <div class="rv"><dt>טיפול קצר</dt><dd>הטיפול עצמו קצר. כמה זמן בדיוק, תלוי בגודל הקעקוע.</dd></div>
         <div class="rv"><dt>מגיל 16</dt><dd>הסרת קעקועים בלייזר נעשית בסטודיו מגיל 16.</dd></div>
       </dl>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ============ 4 · BLACK · two ways (the live choice) + before/after: real client results ============ -->
-<section class="ch ch-black ways" id="ways" data-rv>
-  <div class="ways-grid">
-    <div class="ways-text">
-      <h2 class="rv">להסיר את הקעקוע,<br>או לפנות מקום לחדש</h2>
-      <div class="seg rv" role="group" aria-label="מה המטרה שלכם">
-        <button type="button" class="is-on" aria-pressed="true" data-way="full">הסרת הקעקוע</button>
-        <button type="button" aria-pressed="false" data-way="cover">הבהרה לכיסוי</button>
-      </div>
-      <div class="way-copy rv" aria-live="polite">
-        <p data-way-text="full">הקעקוע דוהה מטיפול לטיפול, לרוב לאורך 6 עד 8 טיפולים. בכל שלב רואים את ההתקדמות ומחליטים יחד איך ממשיכים.</p>
-        <p data-way-text="cover" hidden>לקראת קעקוע כיסוי מספיק בדרך כלל מספר קטן של טיפולים, תלוי בקעקוע. אחרי ההבהרה ליז ורותם מכסים אותו בעבודה חדשה: הלייזר והמחט באותו סטודיו. <a href="/cover-up/">עוד על כיסוי ותיקון קעקועים</a></p>
-      </div>
-    </div>
-    <figure class="way-skin rv" data-way-skin="full">
-      <div class="art" data-mandala aria-hidden="true"></div>
-      <figcaption><span data-way-text="full">מטיפול לטיפול: הקעקוע דוהה</span><span data-way-text="cover" hidden>אחרי כמה טיפולים: מספיק בהיר לכיסוי</span></figcaption>
+    <!-- 4 · two ways: both always on the page, each with its own title -->
+    <section class="sec ways" id="ways" data-stage="3" data-rv>
+      <h2 class="rv">להסיר את הקעקוע, או לפנות מקום לחדש</h2>
+      <article class="way rv">
+        <h3>הסרת הקעקוע</h3>
+        <p>הקעקוע דוהה מטיפול לטיפול, לרוב לאורך 6 עד 8 טיפולים. בכל שלב רואים את ההתקדמות ומחליטים יחד איך ממשיכים.</p>
+      </article>
+      <article class="way way-field rv">
+        <figure class="inl inl-sketch">
+          <picture><source type="image/avif" srcset="/assets/img/laser/sketch-wide-480.avif 480w, /assets/img/laser/sketch-wide-800.avif 800w, /assets/img/laser/sketch-wide-1200.avif 1200w, /assets/img/laser/sketch-wide-1600.avif 1600w" sizes="(max-width:599px) 80vw, 84vw"><source type="image/webp" srcset="/assets/img/laser/sketch-wide-480.webp 480w, /assets/img/laser/sketch-wide-800.webp 800w, /assets/img/laser/sketch-wide-1200.webp 1200w, /assets/img/laser/sketch-wide-1600.webp 1600w" sizes="(max-width:599px) 80vw, 84vw"><img src="/assets/img/laser/sketch-wide-800.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="יד מציירת בעיפרון סקיצה של פרח לקעקוע חדש על נייר לבן"></picture>
+        </figure>
+        <h3>הבהרה לקראת כיסוי</h3>
+        <p>לקראת קעקוע כיסוי מספיק בדרך כלל מספר קטן של טיפולים, תלוי בקעקוע. אחרי ההבהרה ליז ורותם מכסים אותו בעבודה חדשה: הלייזר והמחט באותו סטודיו.</p>
+        <p><a href="/cover-up/">עוד על כיסוי ותיקון קעקועים</a></p>
+      </article>
+    </section>
+
+  </div>
+
+  <div class="stage">
+    <figure class="st is-on" data-stage-item="0">
+      <picture><source type="image/avif" srcset="/assets/img/laser/treatment-640.avif 640w, /assets/img/laser/treatment-1100.avif 1100w, /assets/img/laser/treatment-1792.avif 1792w" sizes="54vw"><source type="image/webp" srcset="/assets/img/laser/treatment-640.webp 640w, /assets/img/laser/treatment-1100.webp 1100w, /assets/img/laser/treatment-1792.webp 1792w" sizes="54vw"><img src="/assets/img/laser/treatment-1100.jpg" width="1792" height="2230" fetchpriority="high" decoding="async" alt="טיפול הסרת קעקוע בלייזר בחדר בהיר: ידית הלייזר מעל קעקוע סנונית על האמה"></picture>
+    </figure>
+    <figure class="st st-draw" data-stage-item="1" aria-hidden="true">
+      <div class="art" data-mandala></div>
+      <ol class="ticks"><li></li><li></li><li></li><li></li></ol>
+    </figure>
+    <figure class="st st-machine" data-stage-item="2">
+      <picture><source type="image/avif" srcset="/assets/img/laser/piqo4-325.avif 325w, /assets/img/laser/piqo4-650.avif 650w, /assets/img/laser/piqo4-1300.avif 1300w" sizes="24vw"><source type="image/webp" srcset="/assets/img/laser/piqo4-325.webp 325w, /assets/img/laser/piqo4-650.webp 650w, /assets/img/laser/piqo4-1300.webp 1300w" sizes="24vw"><img src="/assets/img/laser/piqo4-650.png" width="650" height="1520" loading="lazy" decoding="async" alt="מכשיר הלייזר פיקו 4 של לומניס: גוף לבן על גלגלים, מסך מגע, זרוע מפרקית וידית טיפול. תמונת יצרן."></picture>
+    </figure>
+    <figure class="st" data-stage-item="3">
+      <picture><source type="image/avif" srcset="/assets/img/laser/sketch-640.avif 640w, /assets/img/laser/sketch-960.avif 960w, /assets/img/laser/sketch-1280.avif 1280w, /assets/img/laser/sketch-1920.avif 1920w, /assets/img/laser/sketch-2400.avif 2400w" sizes="54vw"><source type="image/webp" srcset="/assets/img/laser/sketch-640.webp 640w, /assets/img/laser/sketch-960.webp 960w, /assets/img/laser/sketch-1280.webp 1280w, /assets/img/laser/sketch-1920.webp 1920w, /assets/img/laser/sketch-2400.webp 2400w" sizes="54vw"><img src="/assets/img/laser/sketch-1280.jpg" width="2400" height="2987" loading="lazy" decoding="async" alt="יד מציירת בעיפרון סקיצה של פרח לקעקוע חדש על נייר לבן"></picture>
     </figure>
   </div>
+</div>
 
-  <div class="results" id="results">
+<!-- ============ 5 · before / after: the one place the page runs full width ============
+     Real clients of the studio (photos from Rotem and from the studio's removal Instagram, 10 Dec 2026).
+     The cards are built from ONE list in /js/laser-results.js: to add a pair, a photo or a short film, add an entry there.
+     Nothing on a picture but its לפני / אחרי tag. These pictures stay out of the structured data. -->
+<section class="sec results" id="results" data-rv>
+  <div class="results-head">
     <h2 class="rv">לפני ואחרי</h2>
     <p class="rv">תוצאות של לקוחות הסטודיו.</p>
-    <!-- BEFORE / AFTER: real clients of the studio (photos from Rotem and from the studio's removal Instagram, 10 Dec 2026).
-         The cards are built from ONE list in /js/laser-results.js: to add a pair, a photo or a short film, add an entry there.
-         Nothing on a picture but its לפני / אחרי tag. These pictures stay out of the structured data. -->
-    <ul class="res-list rv" data-results aria-label="תוצאות: לפני ואחרי"></ul>
-    <p class="res-actions rv">
-      <button type="button" class="btn res-more" data-results-more hidden>עוד תוצאות</button>
-      <a class="res-ig" href="https://www.instagram.com/liz_vampire_removal/" target="_blank" rel="noopener">עוד תוצאות באינסטגרם<span dir="ltr" class="res-ig-h">@liz_vampire_removal</span><span class="sr-only"> (נפתח בחלון חדש)</span></a>
-    </p>
-    <script>window.LaserResults && LaserResults.mount();</script>
-    <noscript><p>את התוצאות אפשר לראות גם <a href="https://www.instagram.com/liz_vampire_removal/" target="_blank" rel="noopener">באינסטגרם של הסטודיו להסרת קעקועים</a>.</p></noscript>
   </div>
+  <script src="/js/laser-results.js"></script>
+  <ul class="res-list rv" data-results aria-label="תוצאות: לפני ואחרי"></ul>
+  <p class="res-actions rv">
+    <button type="button" class="btn res-more" data-results-more hidden>עוד תוצאות</button>
+    <a class="res-ig" href="https://www.instagram.com/liz_vampire_removal/" target="_blank" rel="noopener">עוד תוצאות באינסטגרם <span dir="ltr" class="res-ig-h">@liz_vampire_removal</span><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+  </p>
+  <script>window.LaserResults && LaserResults.mount();</script>
+  <noscript><p class="res-nojs">את התוצאות אפשר לראות גם <a href="https://www.instagram.com/liz_vampire_removal/" target="_blank" rel="noopener">באינסטגרם של הסטודיו להסרת קעקועים</a>.</p></noscript>
 </section>
 
-<!-- ============ 5 · BONE · price ============ -->
-<section class="ch ch-bone price" id="price" data-rv>
-  <h2 class="rv">הסרת קעקוע בלייזר, החל&nbsp;מ־<span class="tag" dir="ltr"><span class="cur">₪</span>200</span> לטיפול</h2>
-  <div class="price-row">
-    <p class="rv">המחיר משתנה מאוד לפי הגודל והסוג של הקעקוע. חבילה של כמה טיפולים זולה יותר מתשלום על כל טיפול בנפרד, והייעוץ הראשון חינם. שלחו תמונה בוואטסאפ ותקבלו הערכת מחיר ומספר טיפולים משוער.</p>
-    <a class="btn btn-dark rv" href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>שלחו תמונה לקבלת מחיר</span><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
-  </div>
-</section>
+<!-- ============ second half: the studio, the price, the questions; the picture is on the other side ============ -->
+<div class="split split-flip">
+  <div class="col">
 
-<!-- ============ 6 · BLACK · why here: the Google rating leads ============
-     No review quotes: only the rating, the count and the link to Google. -->
-<section class="ch ch-black about" id="about" data-rv>
-  <div class="score-card rv">
-    <p class="score-n"><span dir="ltr">4.6</span></p>
-    <div class="score-stars" dir="ltr" role="img" aria-label="4.6 מתוך 5 כוכבים">
-      <svg viewBox="0 0 120 24" aria-hidden="true" focusable="false"><g id="score-s5"><path id="score-s1" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/><use href="#score-s1" x="24"/><use href="#score-s1" x="48"/><use href="#score-s1" x="72"/><use href="#score-s1" x="96"/></g></svg>
-      <svg class="score-fill" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><use href="#score-s5"/></svg>
-    </div>
-    <p class="score-count">כוכבים ב־244 ביקורות בגוגל</p>
-    <a class="btn btn-dark" href="https://www.google.com/maps/place/?q=place_id:ChIJhfVWRzm0AhUR0ZRQSdZyE3c" target="_blank" rel="noopener"><span>לקריאת הביקורות ←</span><span class="sr-only"> (נפתח בגוגל מפות)</span></a>
-  </div>
-  <div class="about-text">
-    <h2 class="rv">שלושים שנה של דיו.<br>עכשיו גם מוציאים אותו.</h2>
-    <p class="rv">עכשיו אפשר גם להסיר כאן קעקוע, באותו מקום ובאותו יחס אישי.</p>
-    <p class="about-lic rv">לסטודיו רישיון משרד הבריאות.</p>
-  </div>
-</section>
+    <!-- 6 · the studio: the Google rating leads. No review quotes, only the rating, the count and the link. -->
+    <section class="sec about" id="about" data-rv>
+      <figure class="inl inl-studio rv">
+        <picture><source type="image/avif" srcset="/assets/img/laser/studio-4-wide-400.avif 400w, /assets/img/laser/studio-4-wide-640.avif 640w, /assets/img/laser/studio-4-wide-960.avif 960w, /assets/img/laser/studio-4-wide-1280.avif 1280w, /assets/img/laser/studio-4-wide-1600.avif 1600w" sizes="(max-width:599px) 92vw, 94vw"><source type="image/webp" srcset="/assets/img/laser/studio-4-wide-400.webp 400w, /assets/img/laser/studio-4-wide-640.webp 640w, /assets/img/laser/studio-4-wide-960.webp 960w, /assets/img/laser/studio-4-wide-1280.webp 1280w, /assets/img/laser/studio-4-wide-1600.webp 1600w" sizes="(max-width:599px) 92vw, 94vw"><img src="/assets/img/laser/studio-4-wide-960.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="מבט רחב על הסטודיו: קירות לבנים, רצפת שיש ועמדות עבודה"></picture>
+      </figure>
+      <h2 class="rv">שלושים שנה של דיו. עכשיו גם מוציאים אותו.</h2>
+      <p class="lede rv">עכשיו אפשר גם להסיר כאן קעקוע, באותו מקום ובאותו יחס אישי.</p>
+      <div class="score rv">
+        <p class="score-n"><span dir="ltr">4.6</span></p>
+        <div class="score-side">
+          <div class="stars" dir="ltr" role="img" aria-label="4.6 מתוך 5 כוכבים"><svg viewBox="0 0 120 24" aria-hidden="true" focusable="false"><use href="#i-star5"/></svg><svg class="stars-fill" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><use href="#i-star5"/></svg></div>
+          <p class="score-count">כוכבים ב־244 ביקורות בגוגל</p>
+          <a class="link-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJhfVWRzm0AhUR0ZRQSdZyE3c" target="_blank" rel="noopener">לקריאת הביקורות<span class="sr-only"> (נפתח בגוגל מפות)</span></a>
+        </div>
+      </div>
+      <p class="lic rv">לסטודיו רישיון משרד הבריאות.</p>
+    </section>
 
-<!-- ============ 7 · BONE · FAQ (the same answers as the FAQPage JSON-LD in <head>) ============ -->
-<section class="ch ch-bone faq-sec" id="faq" data-rv>
-  <h2 class="rv">שאלות על<br>הסרת קעקועים</h2>
-  <div class="faq rv">
-    <details name="faq" open><summary>כמה טיפולים צריך כדי להסיר קעקוע?</summary><p>לרוב 6 עד 8 טיפולים, עם כחודש וחצי בין טיפול לטיפול. המספר המדויק תלוי בקעקוע, ובייעוץ תקבלו הערכה לפי הקעקוע שלכם.</p></details>
-    <details name="faq"><summary>הסרת קעקוע בלייזר כואבת?</summary><p>לפני הטיפול מורחים קרם אלחוש בהכנת רוקחים (18%), כחצי שעה מראש. הטיפול עצמו קצר, והמשך שלו תלוי בגודל הקעקוע.</p></details>
-    <details name="faq"><summary>כמה עולה הסרת קעקוע?</summary><p>החל מ־<span dir="ltr">₪200</span> לטיפול. המחיר משתנה מאוד לפי הגודל והסוג של הקעקוע, וחבילה של כמה טיפולים זולה יותר מתשלום על כל טיפול בנפרד. הייעוץ הראשון חינם.</p></details>
-    <details name="faq"><summary>כמה זמן מחכים בין טיפול לטיפול?</summary><p>כחודש וחצי בין טיפול לטיפול.</p></details>
-    <details name="faq"><summary>אפשר להסיר קעקוע צבעוני?</summary><p>כן. המכשיר שלנו, פיקו&nbsp;4 מבית לומניס, מסיר היטב את כל צבעי הדיו.</p></details>
-    <details name="faq"><summary>אפשר להבהיר קעקוע לפני קעקוע כיסוי?</summary><p>כן. לקראת קעקוע כיסוי מספיק בדרך כלל מספר קטן של טיפולים, תלוי בקעקוע. את ההבהרה ואת הקעקוע החדש עושים כאן, באותו סטודיו.</p></details>
-    <details name="faq"><summary>מאיזה גיל אפשר להסיר קעקוע?</summary><p>מגיל 16.</p></details>
-    <details name="faq"><summary>מתי אפשר להגיע לטיפול?</summary><p>טיפולי הלייזר ניתנים בשעות הפתיחה של הסטודיו: א׳–ה׳ <span dir="ltr">11:00–20:00</span>, ו׳ <span dir="ltr">10:00–14:00</span>. מתחילים בייעוץ חינם.</p></details>
-  </div>
-</section>
+    <!-- 7 · price -->
+    <section class="sec price" id="price" data-rv>
+      <h2 class="rv">הסרת קעקוע בלייזר, החל&nbsp;מ־<span class="tag" dir="ltr"><span class="cur">₪</span>200</span> לטיפול</h2>
+      <figure class="inl inl-consult rv">
+        <picture><source type="image/avif" srcset="/assets/img/laser/consult-wide-480.avif 480w, /assets/img/laser/consult-wide-800.avif 800w, /assets/img/laser/consult-wide-1200.avif 1200w, /assets/img/laser/consult-wide-1600.avif 1600w" sizes="(max-width:599px) 92vw, 94vw"><source type="image/webp" srcset="/assets/img/laser/consult-wide-480.webp 480w, /assets/img/laser/consult-wide-800.webp 800w, /assets/img/laser/consult-wide-1200.webp 1200w, /assets/img/laser/consult-wide-1600.webp 1600w" sizes="(max-width:599px) 92vw, 94vw"><img src="/assets/img/laser/consult-wide-800.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="ייעוץ ליד שולחן לבן: אמה עם קעקוע קטן ויד שמצביעה עליו בעט"></picture>
+      </figure>
+      <p class="lede rv">המחיר משתנה מאוד לפי הגודל והסוג של הקעקוע. חבילה של כמה טיפולים זולה יותר מתשלום על כל טיפול בנפרד, והייעוץ הראשון חינם. שלחו תמונה בוואטסאפ ותקבלו הערכת מחיר ומספר טיפולים משוער.</p>
+      <div class="cta rv">
+        <a class="btn" href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>שלחו תמונה לקבלת מחיר</span><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
+      </div>
+    </section>
 
-<!-- ============ 8 · BLACK · contact ============ -->
-<section class="ch ch-black contact" id="contact" data-rv>
-  <div class="strip" aria-label="הסטודיו בהרצל 91">
-    <ul>
-      <li><img src="/assets/img/lp/s1-900.webp" width="900" height="1200" loading="lazy" alt="עמדת עבודה תחת הסופטבוקס"></li>
-      <li><img src="/assets/img/studio/s2.jpg" width="900" height="1200" loading="lazy" alt="הסטודיו: וילונות לבנים ותקרה שחורה"></li>
-      <li><img src="/assets/img/studio/s3.jpg" width="900" height="1200" loading="lazy" alt="כיסא הטיפולים"></li>
-      <li><img src="/assets/img/lp/s4-900.webp" width="900" height="1200" loading="lazy" alt="מבט רחב על הסטודיו"></li>
-      <li><img src="/assets/img/lp/map.webp" width="960" height="540" loading="lazy" alt="מפה: הרצל 91, ראשון לציון"></li>
-      <li aria-hidden="true"><img src="/assets/img/lp/s1-900.webp" width="900" height="1200" loading="lazy" alt=""></li>
-      <li aria-hidden="true"><img src="/assets/img/studio/s2.jpg" width="900" height="1200" loading="lazy" alt=""></li>
-      <li aria-hidden="true"><img src="/assets/img/studio/s3.jpg" width="900" height="1200" loading="lazy" alt=""></li>
-      <li aria-hidden="true"><img src="/assets/img/lp/s4-900.webp" width="900" height="1200" loading="lazy" alt=""></li>
-      <li aria-hidden="true"><img src="/assets/img/lp/map.webp" width="960" height="540" loading="lazy" alt=""></li>
-    </ul>
+    <!-- 8 · questions -->
+    <section class="sec faq-sec" id="faq" data-rv>
+      <h2 class="rv">שאלות על הסרת קעקועים</h2>
+      <div class="faq rv">
+      <details name="faq" open><summary>כמה טיפולים צריך כדי להסיר קעקוע?</summary><p>לרוב 6 עד 8 טיפולים, עם כחודש וחצי בין טיפול לטיפול. המספר המדויק תלוי בקעקוע, ובייעוץ תקבלו הערכה לפי הקעקוע שלכם.</p></details>
+      <details name="faq"><summary>הסרת קעקוע בלייזר כואבת?</summary><p>לפני הטיפול מורחים קרם אלחוש בהכנת רוקחים (18%), כחצי שעה מראש. הטיפול עצמו קצר, והמשך שלו תלוי בגודל הקעקוע.</p></details>
+      <details name="faq"><summary>כמה עולה הסרת קעקוע?</summary><p>החל מ־<span dir="ltr">₪200</span> לטיפול. המחיר משתנה מאוד לפי הגודל והסוג של הקעקוע, וחבילה של כמה טיפולים זולה יותר מתשלום על כל טיפול בנפרד. הייעוץ הראשון חינם.</p></details>
+      <details name="faq"><summary>כמה זמן מחכים בין טיפול לטיפול?</summary><p>כחודש וחצי בין טיפול לטיפול.</p></details>
+      <details name="faq"><summary>אפשר להסיר קעקוע צבעוני?</summary><p>כן. המכשיר שלנו, פיקו&nbsp;4 מבית לומניס, מסיר היטב את כל צבעי הדיו.</p></details>
+      <details name="faq"><summary>אפשר להבהיר קעקוע לפני קעקוע כיסוי?</summary><p>כן. לקראת קעקוע כיסוי מספיק בדרך כלל מספר קטן של טיפולים, תלוי בקעקוע. את ההבהרה ואת הקעקוע החדש עושים כאן, באותו סטודיו.</p></details>
+      <details name="faq"><summary>מאיזה גיל אפשר להסיר קעקוע?</summary><p>מגיל 16.</p></details>
+      <details name="faq"><summary>מתי אפשר להגיע לטיפול?</summary><p>טיפולי הלייזר ניתנים בשעות הפתיחה של הסטודיו: א׳–ה׳ <span dir="ltr">11:00–20:00</span>, ו׳ <span dir="ltr">10:00–14:00</span>. מתחילים בייעוץ חינם.</p></details>
+      </div>
+    </section>
+
   </div>
+
+  <div class="stage">
+    <figure class="st st-studio is-on">
+      <picture><source type="image/avif" srcset="/assets/img/laser/studio-4-640.avif 640w, /assets/img/laser/studio-4-960.avif 960w, /assets/img/laser/studio-4-1280.avif 1280w, /assets/img/laser/studio-4-1920.avif 1920w, /assets/img/laser/studio-4-2400.avif 2400w" sizes="54vw"><source type="image/webp" srcset="/assets/img/laser/studio-4-640.webp 640w, /assets/img/laser/studio-4-960.webp 960w, /assets/img/laser/studio-4-1280.webp 1280w, /assets/img/laser/studio-4-1920.webp 1920w, /assets/img/laser/studio-4-2400.webp 2400w" sizes="54vw"><img src="/assets/img/laser/studio-4-1280.jpg" width="2400" height="3200" loading="lazy" decoding="async" alt="מבט רחב על הסטודיו: קירות לבנים, רצפת שיש ועמדות עבודה"></picture>
+    </figure>
+  </div>
+</div>
+
+<!-- ============ 9 · contact ============ -->
+<section class="sec contact" id="contact" data-rv>
   <h2 class="rv">הרצל 91, ראשון לציון</h2>
-  <div class="cells">
-    <div class="cell rv"><h3>שעות</h3><p>א׳–ה׳ <span dir="ltr">11:00–20:00</span><br>ו׳ <span dir="ltr">10:00–14:00</span></p></div>
-    <div class="cell rv"><h3>טלפון ווואטסאפ להסרת קעקועים</h3><p><a href="tel:0542264377"><span dir="ltr">054-226-4377</span></a><br><a href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener">שלחו וואטסאפ<span class="sr-only"> (נפתח בוואטסאפ)</span></a><br><a href="https://www.instagram.com/liz_vampire_removal/" target="_blank" rel="noopener">אינסטגרם: <span dir="ltr">@liz_vampire_removal</span><span class="sr-only"> (נפתח בחלון חדש)</span></a></p></div>
-    <a class="cell cell-cta rv when-closed" href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>שלחו וואטסאפ לייעוץ חינם</span><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
-    <a class="cell cell-cta rv when-open" href="tel:0542264377"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>התקשרו לייעוץ חינם</span></a>
+  <div class="contact-grid">
+    <div class="map-box rv">
+      <div class="map">
+        <picture>
+          <source media="(max-width:899px)" srcset="/assets/img/laser/map-herzl91-tall.svg">
+          <img src="/assets/img/laser/map-herzl91-wide.svg" width="1600" height="900" loading="lazy" decoding="async" alt="מפת רחובות: הסטודיו מסומן ברחוב הרצל 91, ראשון לציון, ליד הפינה עם רחוב הכרמל">
+        </picture>
+      </div>
+      <p class="map-links">
+        <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%D7%94%D7%A8%D7%A6%D7%9C%2091%20%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F&amp;query_place_id=ChIJhfVWRzm0AhUR0ZRQSdZyE3c" target="_blank" rel="noopener">פתחו בגוגל מפות<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+        <a class="chip" href="https://waze.com/ul?ll=31.9611047%2C34.8029906&amp;navigate=yes" target="_blank" rel="noopener">נווטו עם <span dir="ltr">Waze</span><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+        <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><span dir="ltr">© OpenStreetMap</span><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+      </p>
+    </div>
+    <div class="cells">
+      <div class="cell rv"><h3>שעות</h3><p>א׳–ה׳ <span dir="ltr">11:00–20:00</span><br>ו׳ <span dir="ltr">10:00–14:00</span></p></div>
+      <div class="cell rv"><h3>טלפון ווואטסאפ להסרת קעקועים</h3><p><a href="tel:0542264377"><span dir="ltr">054-226-4377</span></a><br><a href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener">שלחו וואטסאפ<span class="sr-only"> (נפתח בוואטסאפ)</span></a><br><a href="https://www.instagram.com/liz_vampire_removal/" target="_blank" rel="noopener">אינסטגרם: <span dir="ltr">@liz_vampire_removal</span><span class="sr-only"> (נפתח בחלון חדש)</span></a></p></div>
+      <div class="cell cell-cta rv">
+        <a class="btn  when-closed" href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>שלחו וואטסאפ לייעוץ חינם</span><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
+        <a class="btn  when-open" href="tel:0542264377"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>התקשרו לייעוץ חינם</span></a>
+      </div>
+    </div>
   </div>
+  <ul class="room rv" aria-label="הסטודיו בהרצל 91">
+    <li><picture><source media="(min-width:900px)" type="image/avif" srcset="/assets/img/laser/studio-1-wide-400.avif 400w, /assets/img/laser/studio-1-wide-640.avif 640w, /assets/img/laser/studio-1-wide-960.avif 960w, /assets/img/laser/studio-1-wide-1280.avif 1280w" sizes="24vw"><source media="(min-width:900px)" type="image/webp" srcset="/assets/img/laser/studio-1-wide-400.webp 400w, /assets/img/laser/studio-1-wide-640.webp 640w, /assets/img/laser/studio-1-wide-960.webp 960w, /assets/img/laser/studio-1-wide-1280.webp 1280w" sizes="24vw"><source type="image/avif" srcset="/assets/img/laser/studio-1-tall-360.avif 360w, /assets/img/laser/studio-1-tall-540.avif 540w, /assets/img/laser/studio-1-tall-720.avif 720w" sizes="(max-width:599px) 46vw, 24vw"><source type="image/webp" srcset="/assets/img/laser/studio-1-tall-360.webp 360w, /assets/img/laser/studio-1-tall-540.webp 540w, /assets/img/laser/studio-1-tall-720.webp 720w" sizes="(max-width:599px) 46vw, 24vw"><img src="/assets/img/laser/studio-1-wide-960.jpg" width="960" height="720" loading="lazy" decoding="async" alt="עמדת עבודה תחת הסופטבוקס"></picture></li>
+    <li><picture><source media="(min-width:900px)" type="image/avif" srcset="/assets/img/laser/studio-2-wide-400.avif 400w, /assets/img/laser/studio-2-wide-640.avif 640w, /assets/img/laser/studio-2-wide-960.avif 960w, /assets/img/laser/studio-2-wide-1280.avif 1280w" sizes="24vw"><source media="(min-width:900px)" type="image/webp" srcset="/assets/img/laser/studio-2-wide-400.webp 400w, /assets/img/laser/studio-2-wide-640.webp 640w, /assets/img/laser/studio-2-wide-960.webp 960w, /assets/img/laser/studio-2-wide-1280.webp 1280w" sizes="24vw"><source type="image/avif" srcset="/assets/img/laser/studio-2-tall-360.avif 360w, /assets/img/laser/studio-2-tall-540.avif 540w, /assets/img/laser/studio-2-tall-720.avif 720w" sizes="(max-width:599px) 46vw, 24vw"><source type="image/webp" srcset="/assets/img/laser/studio-2-tall-360.webp 360w, /assets/img/laser/studio-2-tall-540.webp 540w, /assets/img/laser/studio-2-tall-720.webp 720w" sizes="(max-width:599px) 46vw, 24vw"><img src="/assets/img/laser/studio-2-wide-960.jpg" width="960" height="720" loading="lazy" decoding="async" alt="הסטודיו: וילונות לבנים ותקרה שחורה"></picture></li>
+    <li><picture><source media="(min-width:900px)" type="image/avif" srcset="/assets/img/laser/studio-3-wide-400.avif 400w, /assets/img/laser/studio-3-wide-640.avif 640w, /assets/img/laser/studio-3-wide-960.avif 960w, /assets/img/laser/studio-3-wide-1280.avif 1280w" sizes="24vw"><source media="(min-width:900px)" type="image/webp" srcset="/assets/img/laser/studio-3-wide-400.webp 400w, /assets/img/laser/studio-3-wide-640.webp 640w, /assets/img/laser/studio-3-wide-960.webp 960w, /assets/img/laser/studio-3-wide-1280.webp 1280w" sizes="24vw"><source type="image/avif" srcset="/assets/img/laser/studio-3-tall-360.avif 360w, /assets/img/laser/studio-3-tall-540.avif 540w, /assets/img/laser/studio-3-tall-720.avif 720w" sizes="(max-width:599px) 46vw, 24vw"><source type="image/webp" srcset="/assets/img/laser/studio-3-tall-360.webp 360w, /assets/img/laser/studio-3-tall-540.webp 540w, /assets/img/laser/studio-3-tall-720.webp 720w" sizes="(max-width:599px) 46vw, 24vw"><img src="/assets/img/laser/studio-3-wide-960.jpg" width="960" height="720" loading="lazy" decoding="async" alt="כיסא הטיפולים"></picture></li>
+    <li><picture><source media="(min-width:900px)" type="image/avif" srcset="/assets/img/laser/studio-4-wide-400.avif 400w, /assets/img/laser/studio-4-wide-640.avif 640w, /assets/img/laser/studio-4-wide-960.avif 960w, /assets/img/laser/studio-4-wide-1280.avif 1280w" sizes="24vw"><source media="(min-width:900px)" type="image/webp" srcset="/assets/img/laser/studio-4-wide-400.webp 400w, /assets/img/laser/studio-4-wide-640.webp 640w, /assets/img/laser/studio-4-wide-960.webp 960w, /assets/img/laser/studio-4-wide-1280.webp 1280w" sizes="24vw"><source type="image/avif" srcset="/assets/img/laser/studio-4-tall-360.avif 360w, /assets/img/laser/studio-4-tall-540.avif 540w, /assets/img/laser/studio-4-tall-720.avif 720w" sizes="(max-width:599px) 46vw, 24vw"><source type="image/webp" srcset="/assets/img/laser/studio-4-tall-360.webp 360w, /assets/img/laser/studio-4-tall-540.webp 540w, /assets/img/laser/studio-4-tall-720.webp 720w" sizes="(max-width:599px) 46vw, 24vw"><img src="/assets/img/laser/studio-4-wide-960.jpg" width="960" height="720" loading="lazy" decoding="async" alt="מבט רחב על הסטודיו"></picture></li>
+  </ul>
 </section>
 
 </main>
 
 <footer class="foot">
   <span class="foot-mark">LIZ VAMPIRE TATTOO</span>
-  <p>הרצל 91, ראשון לציון · מאז 1996 · מפה: © OpenStreetMap</p>
+  <p>הרצל 91, ראשון לציון · מאז 1996</p>
   <p class="foot-links foot-ig"><a href="https://www.instagram.com/liz_vampire_removal/" target="_blank" rel="noopener">הסרת קעקועים באינסטגרם: <span dir="ltr">@liz_vampire_removal</span><span class="sr-only"> (נפתח בחלון חדש)</span></a></p>
   <p class="foot-links foot-services"><span>עוד באתר:</span> <a href="/realism/">קעקועי ריאליזם</a> · <a href="/black-and-white/">שחור-לבן</a> · <a href="/color/">קעקועים צבעוניים</a> · <a href="/cover-up/">כיסוי ותיקון</a> · <a href="/prices/">מחירים</a> · <a href="/aftercare/">טיפול בקעקוע</a> · <a href="/piercing/">פירסינג</a> · <a href="/#gallery">גלריית העבודות</a></p>
   <p class="foot-links"><a href="/accessibility.html">הצהרת נגישות</a> · <a href="/privacy.html">מדיניות פרטיות</a> · <a href="/terms.html">תנאי שימוש</a></p>
 </footer>
 
-<!-- mobile sticky bar (same markup as the service pages; both buttons go to 054-226-4377) -->
 <div class="mobile-bar" role="complementary" aria-label="יצירת קשר מהירה">
-  <a href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener" class="mb-wa"><span class="mb-ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span class="mb-text"><span class="mb-main">שלחו וואטסאפ לייעוץ חינם</span><span class="mb-sub"><span class="mb-sub-closed">סגורים עכשיו, נחזור אליכם · <span dir="ltr">4.6★</span></span><span class="mb-sub-any"><span dir="ltr">4.6★</span> · 244 ביקורות בגוגל</span></span></span><span class="mb-short">וואטסאפ</span><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
-  <a href="tel:0542264377" class="mb-call"><span class="mb-ic"><svg aria-hidden="true"><use href="#i-tel"/></svg></span><span class="mb-text"><span class="mb-main">התקשרו לייעוץ חינם</span><span class="mb-sub">פתוחים עכשיו · <span dir="ltr">4.6★</span> · 244 ביקורות בגוגל</span></span><span class="mb-short">חיוג</span><span class="sr-only"> · 054-226-4377</span></a>
+  <a href="https://wa.me/972542264377?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A8%D7%AA%20%D7%A7%D7%A2%D7%A7%D7%95%D7%A2%20%D7%91%D7%9C%D7%99%D7%99%D7%96%D7%A8" target="_blank" rel="noopener" class="mb-wa"><span class="mb-ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span class="mb-text"><span class="mb-main">שלחו וואטסאפ לייעוץ חינם</span><span class="mb-sub"><span class="mb-sub-closed">סגורים עכשיו, נחזור אליכם · <span dir="ltr">4.6</span> בגוגל</span><span class="mb-sub-any"><span dir="ltr">4.6</span> כוכבים ב־244 ביקורות</span></span></span><span class="mb-short">וואטסאפ</span><span class="sr-only"> (נפתח בוואטסאפ)</span></a>
+  <a href="tel:0542264377" class="mb-call"><span class="mb-ic"><svg aria-hidden="true"><use href="#i-tel"/></svg></span><span class="mb-text"><span class="mb-main">התקשרו לייעוץ חינם</span><span class="mb-sub">פתוחים עכשיו · <span dir="ltr">4.6</span> כוכבים בגוגל</span></span><span class="mb-short">חיוג</span><span class="sr-only"> · 054-226-4377</span></a>
 </div>
 
 </body>
