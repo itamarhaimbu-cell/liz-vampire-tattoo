@@ -281,7 +281,8 @@ html.js .faq details[open] p{animation:faq-in .22s var(--ease-out) both}
 @media (max-width:899px){
   .top{display:flex;justify-content:space-between}
   .top nav .hide-m{display:none}
-  .top nav a{background:var(--surface);border-radius:999px;padding:0 1.1rem}
+  .top nav{gap:.5rem}
+  .top nav a{background:var(--surface);border-radius:999px;padding:0 1.1rem;white-space:nowrap}
   .top.is-hidden{transform:translateY(-110%)}
   .top:focus-within{transform:none}
   body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
@@ -395,8 +396,9 @@ html.js .faq details[open] p{animation:faq-in .22s var(--ease-out) both}
 
   .results-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:end}
   .results-head p{margin:0 0 1rem;justify-self:end}
-  /* the photos are shown no larger than half their file size on an ordinary screen: they stay sharp without any retouching */
-  .res-list{max-width:76rem}
+  /* the grid stops growing at 1216 px (cards of 400 px): four of the real photos are only about 350 to 420 px sharp,
+     and nothing is ever shown larger than that. On a very wide screen the grid sits in the middle. */
+  .res-list{max-width:1216px}
 
   .score-n{font-size:clamp(8rem,13vw,13rem)}
   .contact-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
@@ -404,6 +406,9 @@ html.js .faq details[open] p{animation:faq-in .22s var(--ease-out) both}
   .room{grid-template-columns:repeat(4,minmax(0,1fr))}
   .room li{aspect-ratio:4/3}
   .cell-cta .btn{min-height:5.4rem}
+}
+@media (min-width:1600px){
+  .res-list,.res-actions{max-width:1216px;margin-inline:auto}
 }
 
 /* ---------- accessibility menu modes ---------- */

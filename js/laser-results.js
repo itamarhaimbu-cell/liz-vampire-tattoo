@@ -10,61 +10,67 @@
 
    KINDS
    compare  before/after with a divider to drag (finger, mouse, arrow keys). Both pictures cropped to the same framing.
-            files: /assets/img/laser/results/<id>-before-<width>.webp and <id>-after-<width>.webp
-   side     before and after next to each other (use it when the two pictures cannot share one framing). Same files.
-   photo    one picture.            files: /assets/img/laser/results/<id>-<width>.webp
+            files: /assets/img/laser/results-hd/<id>-before-<width>.avif and .webp, the same for -after-, and one JPEG
+                   fallback each: -800.jpg (square) or -960.jpg (wide). See the README in that folder.
+   side     before and after next to each other. Use it when the two pictures cannot share one framing: a divider over
+            two pictures that do not line up reads wrong. Same files.
+   photo    one picture.            files: /assets/img/laser/results-hd/<id>-<width>.avif, .webp and the JPEG fallback
    video    a short film: muted, plays inline, loops, loads only when it comes into view.
             files: /assets/video/laser/<id>.mp4 (H.264, no sound track needed, about 720 px wide, a few MB at most)
-                   /assets/img/laser/results/<id>-<width>.webp = its poster (a frame of the film)
+                   /assets/img/laser/results-hd/<id>-<width>.webp = its poster (a frame of the film)
 
    FIELDS
    id      the file-name stem (lower case, dashes)
    kind    'compare' | 'side' | 'photo' | 'video'
    shape   'sq' = square pictures (1:1) · 'wide' = pictures twice as wide as high (2:1); a wide card takes two columns.
            'side' is always two squares; a video may also be 'tall' (4:5).
-   widths  the widths that exist as files. Squares: 480, 800 and, when the original is big enough, 1200.
-           Wide: 640, 960, 1280.
+   widths  the widths that exist as files (AVIF and WebP). Squares: 480, 800 and, when the original is big enough,
+           1200 and 1600. Wide: 640, 960, 1280, 1920, 2560. No file is more than 2.5 times its real pixels.
    alt     what the picture shows and the stage, in plain words: { before, after } or, for photo / video, one string
    note    optional short line under the picture
    ========================================================================================================== */
 (function () {
   'use strict';
 
-  var IMG = '/assets/img/laser/results/';
+  var IMG = '/assets/img/laser/results-hd/';
   var VID = '/assets/video/laser/';
-  var FIRST = 5; // how many entries show before the "עוד תוצאות" button (5 = two full rows on a desktop)
+  var FIRST = 4; // how many entries show before the "עוד תוצאות" button (4 = two full rows on a desktop)
 
+  /* The order fills whole rows on a desktop (three columns; a wide or a side-by-side card takes two).
+     Side by side, not a divider, for the pairs whose two photos cannot be lined up (see the README in the folder):
+     shoulder-colour (close-up against the whole shoulder), back-fairy and hand-rose (two halves of one Instagram
+     picture, framed differently) and hand-anchor (the hand is turned). */
   var RESULTS = [
-    { id: 'shoulder-colour', kind: 'compare', shape: 'sq', widths: [480, 800, 1200], note: 'קעקוע צבעוני בכתף · 8 טיפולים לאורך כשנה',
+    { id: 'shoulder-colour', kind: 'side', shape: 'sq', widths: [480, 800, 1200, 1600], note: 'קעקוע צבעוני בכתף · 8 טיפולים לאורך כשנה',
       alt: { before: 'קעקוע צבעוני ועגול על הכתף, לפני טיפולי לייזר.', after: 'אותה כתף אחרי 8 טיפולי לייזר: הקעקוע לא נראה.' } },
     { id: 'shoulder-script', kind: 'compare', shape: 'sq', widths: [480, 800, 1200], note: 'כיתוב בכתף',
       alt: { before: 'קעקוע של שני סימני כתב בדיו כהה על הכתף, לפני טיפולי לייזר.', after: 'אותה כתף אחרי טיפולי לייזר: הכיתוב לא נראה.' } },
-    { id: 'shoulder-gecko', kind: 'compare', shape: 'sq', widths: [480, 800, 1200], note: 'קעקוע לטאה בכתף',
-      alt: { before: 'קעקוע לטאה בדיו כחול־כהה על הכתף, לפני טיפולי לייזר.', after: 'אותה כתף אחרי טיפולי לייזר: הלטאה לא נראית.' } },
-    { id: 'lower-back-butterfly', kind: 'compare', shape: 'wide', widths: [640, 960, 1280], note: 'קעקוע פרפר בגב התחתון',
+    { id: 'lower-back-butterfly', kind: 'compare', shape: 'wide', widths: [640, 960, 1280, 1920, 2560], note: 'קעקוע פרפר בגב התחתון',
       alt: { before: 'קעקוע רחב של פרפר וקישוטים בדיו כחול־ירוק בגב התחתון, לפני טיפולי לייזר.', after: 'אותו אזור בגב התחתון אחרי טיפולי לייזר: הקעקוע לא נראה.' } },
-    { id: 'back-fairy', kind: 'compare', shape: 'sq', widths: [480, 800], note: 'קעקוע פיה בגב · 4 טיפולים',
+    { id: 'shoulder-gecko', kind: 'compare', shape: 'sq', widths: [480, 800, 1200, 1600], note: 'קעקוע לטאה בכתף',
+      alt: { before: 'קעקוע לטאה בדיו כחול־כהה על הכתף, לפני טיפולי לייזר.', after: 'אותה כתף אחרי טיפולי לייזר: הלטאה לא נראית.' } },
+    { id: 'back-fairy', kind: 'side', shape: 'sq', widths: [480, 800], note: 'קעקוע פיה בגב · 4 טיפולים',
       alt: { before: 'קעקוע פיה עם כנפיים בקווים דקים על הגב העליון, לפני טיפולי לייזר.', after: 'אותו אזור בגב אחרי 4 טיפולי לייזר: הקעקוע לא נראה.' } },
     { id: 'forearm-kiwi', kind: 'compare', shape: 'sq', widths: [480, 800, 1200], note: 'קעקוע צבעוני באמה',
       alt: { before: 'קעקוע צבעוני של פרוסת קיווי ירוקה בתוך משולש על האמה, לפני טיפולי לייזר.', after: 'אותה אמה אחרי טיפולי לייזר: הקעקוע לא נראה.' } },
-    { id: 'ankle-stars', kind: 'compare', shape: 'wide', widths: [640, 960, 1280], note: 'קעקוע כוכבים בקרסול',
+    { id: 'ankle-stars', kind: 'compare', shape: 'wide', widths: [640, 960, 1280, 1920, 2560], note: 'קעקוע כוכבים בקרסול',
       alt: { before: 'קעקוע של כוכבים וסלסולים בדיו שחור סביב הקרסול וכף הרגל, לפני טיפולי לייזר.', after: 'אותו קרסול אחרי טיפולי לייזר: הקעקוע לא נראה.' } },
-    { id: 'hand-rose', kind: 'compare', shape: 'sq', widths: [480, 800], note: 'קעקוע ורד בכף היד · 6 טיפולים',
-      alt: { before: 'קעקוע ורד אדום גדול על גב כף היד, לפני טיפולי לייזר.', after: 'אותה כף יד אחרי 6 טיפולי לייזר: נשארו סימנים קלים בלבד.' } },
     { id: 'belly-swirl', kind: 'compare', shape: 'sq', widths: [480, 800], note: 'קעקוע סביב הטבור',
       alt: { before: 'קעקוע סלסולים בדיו כחול־כהה סביב הטבור, לפני טיפולי לייזר.', after: 'אותה בטן אחרי טיפולי לייזר: הקעקוע לא נראה.' } },
-    { id: 'shoulder-dragonfly', kind: 'compare', shape: 'sq', widths: [480, 800], note: 'קעקוע שפירית בכתף',
+    { id: 'hand-rose', kind: 'side', shape: 'sq', widths: [480, 800, 1200], note: 'קעקוע ורד בכף היד · 6 טיפולים',
+      alt: { before: 'קעקוע ורד אדום גדול על גב כף היד, לפני טיפולי לייזר.', after: 'אותה כף יד אחרי 6 טיפולי לייזר: נשארו סימנים קלים בלבד.' } },
+    { id: 'shoulder-dragonfly', kind: 'compare', shape: 'sq', widths: [480, 800, 1200], note: 'קעקוע שפירית בכתף',
       alt: { before: 'קעקוע שפירית קטן בדיו כחול־ירוק על הכתף, לפני טיפולי לייזר.', after: 'אותה כתף אחרי טיפולי לייזר: הקעקוע לא נראה.' } },
     { id: 'arm-spiderweb', kind: 'compare', shape: 'sq', widths: [480, 800], note: 'קעקוע קורי עכביש · אחרי 2 טיפולים',
       alt: { before: 'קעקוע שחור של עכביש בתוך קורים על הזרוע, לפני טיפולי לייזר.', after: 'אותו קעקוע אחרי 2 טיפולי לייזר: דהה מאוד ועדיין נראה.' } },
-    { id: 'ribs-lettering', kind: 'compare', shape: 'sq', widths: [480, 800, 1200], note: 'כיתוב בצלעות · אחרי 3 טיפולים',
+    { id: 'ribs-lettering', kind: 'compare', shape: 'sq', widths: [480, 800, 1200, 1600], note: 'כיתוב בצלעות · אחרי 3 טיפולים',
       alt: { before: 'קעקוע כיתוב באנגלית בדיו כהה על הצלעות, לפני טיפולי לייזר.', after: 'אותו כיתוב אחרי 3 טיפולי לייזר: דהוי ומטושטש, ועדיין נראה.' } },
     { id: 'back-wolf', kind: 'compare', shape: 'sq', widths: [480, 800], note: 'קעקוע זאב בגב · אחרי טיפול אחד',
       alt: { before: 'קעקוע גדול של ראש זאב על השכמה, לפני טיפולי לייזר.', after: 'אותו קעקוע אחרי טיפול לייזר אחד: דהה מאוד ועדיין נראה.' } },
-    { id: 'wrist-heart', kind: 'compare', shape: 'sq', widths: [480, 800], note: 'קעקוע קטן בשורש כף היד · אחרי טיפול אחד',
-      alt: { before: 'קעקוע קטן של לב ממפתחות תווים על שורש כף היד, לפני טיפולי לייזר.', after: 'אותו קעקוע אחרי טיפול לייזר אחד: דהוי יותר ועדיין נראה.' } },
-    { id: 'hand-anchor', kind: 'side', shape: 'sq', widths: [480, 800], note: 'קעקוע עוגן בכף היד · אחרי טיפול אחד',
-      alt: { before: 'קעקוע עוגן קטן על גב כף היד, לפני טיפולי לייזר.', after: 'אותו קעקוע אחרי טיפול לייזר אחד: דהוי ומטושטש, ועדיין נראה.' } }
+    { id: 'hand-anchor', kind: 'side', shape: 'sq', widths: [480, 800, 1200], note: 'קעקוע עוגן בכף היד · אחרי טיפול אחד',
+      alt: { before: 'קעקוע עוגן קטן על גב כף היד, לפני טיפולי לייזר.', after: 'אותו קעקוע אחרי טיפול לייזר אחד: דהוי ומטושטש, ועדיין נראה.' } },
+    { id: 'wrist-heart', kind: 'compare', shape: 'sq', widths: [480, 800, 1200], note: 'קעקוע קטן בשורש כף היד · אחרי טיפול אחד',
+      alt: { before: 'קעקוע קטן של לב ממפתחות תווים על שורש כף היד, לפני טיפולי לייזר.', after: 'אותו קעקוע אחרי טיפול לייזר אחד: דהוי יותר ועדיין נראה.' } }
   ];
 
   var still = document.documentElement.classList.contains('a11y-still') ||
@@ -77,19 +83,26 @@
     return n;
   }
 
-  // how wide a card is on screen, for the browser's choice of file
+  // how wide a card is on screen, for the browser's choice of file (the grid stops growing at 1216 px: see css/laser.css)
   function sizes(span2) {
-    return span2 ? '(max-width:820px) 92vw, 64vw' : '(max-width:560px) 92vw, (max-width:820px) 46vw, 32vw';
+    return span2 ? '(max-width:820px) 92vw, (max-width:1300px) 64vw, 808px' : '(max-width:560px) 92vw, (max-width:820px) 46vw, (max-width:1300px) 32vw, 400px';
   }
 
+  // One photo: AVIF first, WebP next, and a JPEG for a browser that knows neither. The class stays on the <img>.
   function picture(stem, e, alt, cls, span2) {
     var wide = e.shape === 'wide', tall = e.shape === 'tall';
     var w = e.widths[e.widths.length - 1], h = wide ? w / 2 : tall ? w * 1.25 : w;
+    var pic = el('picture');
+    ['avif', 'webp'].forEach(function (ext) {
+      var src = el('source', '', { type: 'image/' + ext });
+      src.sizes = sizes(span2);
+      src.srcset = e.widths.map(function (x) { return IMG + stem + '-' + x + '.' + ext + ' ' + x + 'w'; }).join(', ');
+      pic.appendChild(src);
+    });
     var img = el('img', cls, { alt: alt, width: w, height: Math.round(h), loading: 'lazy', decoding: 'async', draggable: 'false' });
-    img.sizes = sizes(span2);
-    img.srcset = e.widths.map(function (x) { return IMG + stem + '-' + x + '.webp ' + x + 'w'; }).join(', ');
-    img.src = IMG + stem + '-' + e.widths[Math.min(1, e.widths.length - 1)] + '.webp';
-    return img;
+    img.src = IMG + stem + '-' + (wide ? 960 : 800) + '.jpg';
+    pic.appendChild(img);
+    return pic;
   }
 
   function tag(text, cls) { var s = el('span', 'cmp-tag ' + cls); s.textContent = text; return s; }

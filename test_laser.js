@@ -124,11 +124,27 @@ function staticChecks() {
   (function scan(dir, rel) {
     fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
       if (e.isDirectory()) return scan(path.join(dir, e.name), rel + e.name + '/');
-      const stem = e.name.replace(/-\d+\.(avif|webp|jpg|png)$/, '').replace(/\.(svg|png|jpg|webp|avif|mp4)$/, '').replace(rel === 'results/' ? /-(before|after)$/ : /^$/, '');
+      if (e.name === 'README.md') return;
+      const stem = e.name.replace(/-\d+\.(avif|webp|jpg|png)$/, '').replace(/\.(svg|png|jpg|webp|avif|mp4)$/, '').replace(rel === 'results-hd/' ? /-(before|after)$/ : /^$/, '');
       if (users.indexOf(rel + e.name) === -1 && users.indexOf(stem) === -1) unused.push(rel + e.name);
     });
   })(path.join(root, 'assets', 'img', 'laser'), '');
   check('file: no unused image in assets/img/laser', unused.length === 0, unused.slice(0, 12).join(' '));
+  // the before/after list: the high-quality set only, every file it names is there, and the old set is gone
+  const sandbox = { window: { matchMedia: () => ({ matches: false }) }, document: { documentElement: { classList: { contains: () => false } } } };
+  require('vm').runInNewContext(resultsJs, sandbox);
+  const list = sandbox.window.LaserResults.list, hd = path.join(root, 'assets', 'img', 'laser', 'results-hd'), gone = [];
+  list.forEach((e) => ['before', 'after'].forEach((s) => {
+    e.widths.forEach((w) => ['avif', 'webp'].forEach((x) => { const f = e.id + '-' + s + '-' + w + '.' + x; if (!fs.existsSync(path.join(hd, f))) gone.push(f); }));
+    const j = e.id + '-' + s + '-' + (e.shape === 'wide' ? 960 : 800) + '.jpg'; if (!fs.existsSync(path.join(hd, j))) gone.push(j);
+  }));
+  check('file: before/after list of ' + list.length + ' real results: every AVIF, WebP and JPEG fallback it names exists in results-hd', list.length === 15 && gone.length === 0, gone.slice(0, 8).join(' '));
+  check('file: the old before/after folder is gone and nothing names it', !fs.existsSync(path.join(root, 'assets', 'img', 'laser', 'results')) && !/laser\/results\//.test(html + css + js + resultsJs));
+  check('file: the four pairs that cannot be lined up are side by side, the rest have the compare control',
+    list.filter((e) => e.kind === 'side').map((e) => e.id).sort().join() === 'back-fairy,hand-anchor,hand-rose,shoulder-colour' && list.filter((e) => e.kind === 'compare').length === 11);
+  // the owner's copy speaks to "you" in the plural everywhere: no singular imperative on a button or label
+  const words = (html.replace(/<script[\s\S]*?<\/script>/g, ' ') + ' ' + resultsJs + ' ' + fs.readFileSync(path.join(root, 'js', 'common.js'), 'utf8')).match(/(^|[\s>"'(])(קבע|שלח|התקשר|חייג|צור|פתח|נווט|תגיע|בוא|לחץ|גלה|ראה|קרא|שאל|דבר|כתוב|קבל)(?=[\s<"'.,!?:)])/g) || [];
+  check('wording: plural throughout (קבעו, שלחו, חייגו...), no singular imperative anywhere', words.length === 0 && (html.match(/קבעו ייעוץ חינם/g) || []).length >= 2, words.join(' '));
   const big = [];
   (function scan(dir) {
     fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
@@ -203,7 +219,7 @@ async function seoChecks(browser) {
   check('JSON-LD: BreadcrumbList + Service (from ₪200) + FAQPage; FAQ answers are the visible ones',
     d.ldTypes.join() === 'BreadcrumbList,Service,FAQPage' && d.service.offers.priceSpecification.minPrice === 200 && d.faqSame && d.faqN === 8,
     JSON.stringify({ t: d.ldTypes, same: d.faqSame, n: d.faqN, ld: d.faqLdN }));
-  check('the before/after photos stay out of the structured data and the sitemap', !/results\/|before|after/i.test(d.ldText) && !/assets\/img\/laser/.test(d.smText));
+  check('the before/after photos stay out of the structured data and the sitemap', !/results(-hd)?\/|before|after/i.test(d.ldText) && !/assets\/img\/laser/.test(d.smText));
   check('leads: every call link is 054-226-4377, every WhatsApp link is wa.me/972542264377, the studio landline is nowhere a reader can see or tap',
     d.tel.join() === TEL && d.wa.join() === WA && !/9503487|950-3487/.test(d.html.replace(/<script[\s\S]*?<\/script>/g, '')) && /הסרת קעקוע בלייזר/.test(d.waText), JSON.stringify({ tel: d.tel, wa: d.wa, text: d.waText }));
   const bad = Object.keys(d.status).filter((k) => d.status[k] !== 200);
@@ -273,7 +289,7 @@ async function contentChecks(page, T) {
   check(T + 'rendered fonts are only Suez One and Assistant', Object.keys(d.fams).every((f) => f === 'Suez One' || f === 'Assistant'), JSON.stringify(d.fams));
   check(T + 'every section is present', d.sections.length === 0 && d.foot && d.bar, d.sections.join(','));
   check(T + 'remove and cover-up are both visible, each with its title, no switch', d.wayTitles.length === 2 && d.wayTitles[0] === 'הסרת הקעקוע' && d.wayTitles[1] === 'הבהרה לקראת כיסוי' && d.waySwitch === 0, JSON.stringify(d.wayTitles) + ' switch ' + d.waySwitch);
-  check(T + 'before/after: real client results from the one list, with the line main has above them', /תוצאות של לקוחות הסטודיו\./.test(d.resText) && d.resCards >= 6 && d.resImgs.length >= 12 && d.resImgs.every((s) => /\/assets\/img\/laser\/results\//.test(s)), d.resCards + ' cards, ' + d.resImgs.length + ' photos');
+  check(T + 'before/after: real client results from the one list, with the line main has above them', /תוצאות של לקוחות הסטודיו\./.test(d.resText) && d.resCards >= 6 && d.resImgs.length >= 12 && d.resImgs.every((s) => /\/assets\/img\/laser\/results-hd\//.test(s)), d.resCards + ' cards, ' + d.resImgs.length + ' photos');
   check(T + 'before/after: a compare control on the pairs', d.resCmp >= 4, String(d.resCmp));
   check(T + 'before/after: nothing on a photo but לפני / אחרי', d.resTags.length >= 8 && d.resTags.every((c) => c === 'לפני' || c === 'אחרי'), [...new Set(d.resTags)].join(','));
   check(T + 'no illustration line, no AI before/after image', !/המחשה|לא צילומים של לקוחות/.test(d.resText) && d.resImgs.every((s) => !/\/(before|after)-[12]-/.test(s)));
@@ -347,7 +363,8 @@ async function layoutChecks(page, T, size) {
     const head = document.querySelector('.top'), nav = head.querySelector('nav'), brand = head.querySelector('.brand');
     const nr = nav.getBoundingClientRect(), br = brand.getBoundingClientRect();
     return { sw: de.scrollWidth, cw: de.clientWidth, small, broken, out: out.slice(0, 6), soft, stretched,
-      navOff: Math.round((nr.left + nr.right) / 2 - de.clientWidth / 2), brandRight: Math.round(de.clientWidth - br.right), navLinks: Array.from(nav.querySelectorAll('a')).filter(vis).length,
+      navOff: Math.round((nr.left + nr.right) / 2 - de.clientWidth / 2), brandRight: Math.round(de.clientWidth - br.right), navLinks: Array.from(nav.querySelectorAll('a')).filter(vis).length, navFirst: (function (a) { return a.textContent.trim() + '|' + a.getAttribute('href'); })(Array.from(nav.querySelectorAll('a')).filter(vis)[0]),
+      navRow: (function (l) { return l.every((a) => Math.abs(a.getBoundingClientRect().top - l[0].getBoundingClientRect().top) < 2 && a.getBoundingClientRect().height < 60 && a.getBoundingClientRect().left >= 0); })(Array.from(nav.querySelectorAll('a')).filter(vis)), navClear: nr.right <= br.left - 6 && nr.left >= 0,
       headBg: getComputedStyle(head).backgroundColor };
   });
   check(T + 'no sideways scroll', d.sw <= d.cw, d.sw + ' > ' + d.cw);
@@ -355,8 +372,8 @@ async function layoutChecks(page, T, size) {
   check(T + 'tap targets are at least 44 px', d.small.length === 0, d.small.slice(0, 8).join(' | '));
   check(T + 'no broken image', d.broken.length === 0, d.broken.join(' '));
   check(T + 'no stretched picture', d.stretched.length === 0, d.stretched.join(' '));
-  if (size.w >= 900) check(T + 'header: logo at the right, five links centred on the page, white bar', d.navLinks === 5 && Math.abs(d.navOff) <= 1 && d.brandRight < 120 && /rgb\(255, 255, 255\)/.test(d.headBg), JSON.stringify(d));
-  else check(T + 'header: logo at the right and the contact link, white bar', d.navLinks === 1 && d.brandRight < 60 && /rgb\(255, 255, 255\)/.test(d.headBg), JSON.stringify(d));
+  if (size.w >= 900) check(T + 'header: logo at the right, six links centred on the page (the main site first), white bar', d.navLinks === 6 && d.navFirst === 'ליז ואמפייר|/' && Math.abs(d.navOff) <= 1 && d.brandRight < 120 && /rgb\(255, 255, 255\)/.test(d.headBg), JSON.stringify(d));
+  else check(T + 'header: logo at the right, the main-site link and the contact link on one row clear of the logo, white bar', d.navLinks === 2 && d.navFirst === 'ליז ואמפייר|/' && d.navRow && d.navClear && d.brandRight < 60 && /rgb\(255, 255, 255\)/.test(d.headBg), JSON.stringify(d));
 }
 
 /* ---------- every photo is sharp enough for the screen it is on (the file the browser chose against the box it fills) ---------- */
@@ -409,6 +426,32 @@ async function barChecks(page, T, size) {
   check(T + 'accessibility button does not sit on the bar', cover === 'clear', cover);
   await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(600);
   check(T + 'bottom bar hides again back at the top', !(await state()).shown);
+}
+
+/* ---------- the before/after grid at every width: the right file format, nothing shown soft, an even grid ---------- */
+async function resultsChecks(page, T, size, name) {
+  const btn = await page.evaluate(() => Array.from(document.querySelectorAll('.hero .btn')).filter((b) => b.getBoundingClientRect().height > 0).map((b) => b.textContent.replace(/\s+/g, ' ').trim()));
+  check(T + 'first-screen button reads "קבעו ייעוץ חינם…" (plural)', btn.length === 1 && /^קבעו ייעוץ חינם (בוואטסאפ|בטלפון)/.test(btn[0]), JSON.stringify(btn));
+  await page.evaluate(() => { const m = document.querySelector('[data-results-more]'); if (m && !m.hidden) m.click(); });
+  await page.evaluate(async () => { const s = document.querySelector('#results'); const t = s.getBoundingClientRect().top + scrollY; for (let y = t - 200; y < t + s.offsetHeight; y += 250) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 100)); } });
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#results img')).every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 10000 }).catch(() => {});
+  const d = await page.evaluate(() => {
+    const list = document.querySelector('[data-results]'), lr = list.getBoundingClientRect();
+    const imgs = Array.from(list.querySelectorAll('img')).map((i) => { const p = i.parentElement, r = i.getBoundingClientRect(); const src = Array.from(p.children).filter((c) => c.tagName === 'SOURCE').map((c) => c.type).join();
+      return { id: i.closest('.res').getAttribute('data-id'), pic: p.tagName, src, fallback: i.getAttribute('src').split('.').pop(), cur: i.currentSrc.split('.').pop(), file: +(i.currentSrc.match(/-(\d+)\.\w+$/) || [])[1], ok: i.complete && i.naturalWidth > 0, w: Math.round(r.width), h: Math.round(r.height), wide: !!i.closest('.res-wide') }; });
+    const rows = {};
+    Array.from(list.children).forEach((li) => { const r = li.getBoundingClientRect(); const k = Math.round(r.top); rows[k] = (rows[k] || 0) + r.width + 8; });
+    return { imgs, listW: Math.round(lr.width), rows: Object.keys(rows).map((k) => Math.round(rows[k] - 8)), cols: getComputedStyle(list).gridTemplateColumns.split(' ').length, dpr: devicePixelRatio,
+      side: Array.from(list.querySelectorAll('.res-side')).map((li) => li.getAttribute('data-id') + ':' + li.querySelectorAll('.cmp-handle').length + ':' + li.querySelectorAll('.sbs-cell').length).sort().join(' '),
+      sliders: list.querySelectorAll('.res-compare .cmp-handle[role=slider]').length };
+  });
+  const fmt = name === 'chromium' ? ['avif'] : ['avif', 'webp'];
+  check(T + 'before/after: 30 photos, each in a <picture> with AVIF and WebP sources and a JPEG fallback; all loaded', d.imgs.length === 30 && d.imgs.every((i) => i.pic === 'PICTURE' && i.src === 'image/avif,image/webp' && i.fallback === 'jpg' && i.ok), JSON.stringify(d.imgs.filter((i) => !(i.pic === 'PICTURE' && i.src === 'image/avif,image/webp' && i.fallback === 'jpg' && i.ok)).slice(0, 3)));
+  check(T + 'before/after: the browser takes ' + fmt.join(' or ').toUpperCase() + ' from the high-quality set', d.imgs.every((i) => fmt.indexOf(i.cur) > -1), [...new Set(d.imgs.map((i) => i.cur))].join());
+  check(T + 'before/after: no photo is shown larger than 420 px (the small originals stay sharp), and every file has at least its frame in pixels', d.imgs.every((i) => (i.wide ? i.w <= 840 : i.w <= 420) && i.file >= i.w * 0.95), JSON.stringify(d.imgs.filter((i) => !((i.wide ? i.w <= 840 : i.w <= 420) && i.file >= i.w * 0.95)).slice(0, 4)));
+  check(T + 'before/after: the four pairs that do not line up are two photos side by side (no divider); the other eleven have the divider', d.side === 'back-fairy:0:2 hand-anchor:0:2 hand-rose:0:2 shoulder-colour:0:2' && d.sliders === 11, d.side + ' / ' + d.sliders);
+  if (d.cols === 3) check(T + 'before/after: the grid is even, every row is full', d.rows.length === 7 && d.rows.every((w) => Math.abs(w - d.listW) <= 2), d.listW + ': ' + d.rows.join());
+  await page.evaluate(() => scrollTo(0, 0));
 }
 
 /* ---------- the picture beside the reading column (desktop): one per half, and it never changes ---------- */
@@ -611,6 +654,7 @@ async function run(browserType, name) {
     await page.waitForFunction(() => Array.from(document.images).every((i) => i.complete), null, { timeout: 8000 }).catch(() => {});
     if (size.w === 390 || size.w === 1440) await contentChecks(page, T);
     await layoutChecks(page, T, size);
+    await resultsChecks(page, T, size, name);
     await monoChecks(page, T);
     await barChecks(page, T, size);
     await walk(page); await page.waitForTimeout(900); await axeCheck(page, T);
