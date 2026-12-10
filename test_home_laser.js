@@ -116,7 +116,9 @@ async function sectionChecks(engine, browser, view, mode) {
   await page.waitForTimeout(3600); // rises (1 s + delays) and the letter fade (about 2.4 s)
   // on a phone the section is a little taller than the screen: read on to the button, as a reader would
   await page.evaluate(() => document.querySelector('#laser .laser-btn').scrollIntoView({ block: 'center' }));
-  await page.waitForTimeout(1800);
+  // the button rises last; on a slow engine that can take longer than a fixed pause, so wait for it (up to 8 s)
+  await page.waitForFunction(() => [...document.querySelectorAll('#laser .laser-btn, #laser .laser-facts li, #laser .kicker, #laser .laser-lede, #laser h2')].every((el) => parseFloat(getComputedStyle(el).opacity) > 0.98), null, { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(300);
   const s = await page.evaluate(() => {
     const sec = document.getElementById('laser');
     const vis = (el) => { const r = el.getBoundingClientRect(), c = getComputedStyle(el); return r.width > 0 && r.height > 0 && parseFloat(c.opacity) > 0.98 && c.visibility === 'visible'; };
@@ -221,7 +223,9 @@ async function phoneMenuChecks(engine, browser) {
       const { ctx, page, log } = await open(browser, view);
       if (clock === 'open') await page.evaluate(() => { document.documentElement.classList.remove('studio-closed'); document.documentElement.classList.add('studio-open'); });
       await page.tap('#menuBtn');
-      await page.waitForTimeout(900);
+      // the links fade in one after another; wait for the last one instead of a fixed pause (a slow engine needs longer)
+      await page.waitForFunction(() => { const l = [...document.querySelectorAll('#mobileMenu nav a')].filter((x) => getComputedStyle(x).display !== 'none'); return l.length > 0 && l.every((x) => parseFloat(getComputedStyle(x).opacity) > 0.98); }, null, { timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(300);
       const m = await page.evaluate((LABEL) => {
         const box = (el) => el.getBoundingClientRect();
         const links = [...document.querySelectorAll('#mobileMenu nav a')].filter((x) => getComputedStyle(x).display !== 'none');
