@@ -36,7 +36,7 @@ button{font:inherit;color:inherit}
 ::selection{background:var(--bone);color:var(--black)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:.005em;text-wrap:balance}   /* the homepage's .display */
 h1{font-size:var(--t-xl)}
 h2{font-size:var(--t-l)}
 h3{font-size:var(--t-m);line-height:1.25}
@@ -65,7 +65,7 @@ strong{font-weight:600}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:.7rem;
   min-height:56px;padding:.85rem 2rem;border-radius:999px;border:0;cursor:pointer;
-  background:var(--bone);color:var(--black);text-decoration:none;font-size:1.12rem;font-weight:700;line-height:1.2;
+  background:var(--bone);color:var(--black);text-decoration:none;font-size:1.12rem;font-weight:600;letter-spacing:.05em;line-height:1.2;   /* weight + tracking of the homepage's .btn-call */
   transition:transform .14s var(--ease-out),background-color .2s ease,color .2s ease;
 }
 .btn svg{width:1.2em;height:1.2em;flex:none}
@@ -101,7 +101,7 @@ html.js .rv.in{
 .hx2{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:clamp(6rem,13vh,8rem);padding-bottom:clamp(2.5rem,7vh,4.5rem)}
 .hx2 h1{font-size:min(14.6vw,25svh);line-height:1;text-wrap:nowrap}
 .hx2 h1 .w1,.hx2 h1 .w2{display:inline}
-.hx2 h1 .loc{font-size:.24em;line-height:1.3;margin-top:.55em;color:var(--bone-dim);font-family:var(--sans);font-weight:600;letter-spacing:.04em}
+.hx2 h1 .loc{font-size:.24em;line-height:1.3;margin-top:.55em;color:var(--bone-dim);font-family:var(--sans);font-weight:400;letter-spacing:.04em}
 .hx2 .fade i{font-style:normal;opacity:var(--o)}
 html.js .hx2 .fade i{opacity:1;transition:opacity .9s var(--ease-out);transition-delay:calc(.9s + var(--k) * .12s)}
 html.js .hx2.is-lit .fade i{opacity:var(--o)}
@@ -168,7 +168,7 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 .seg{display:inline-flex;gap:6px;margin-top:clamp(2rem,5vh,3rem);background:var(--tone);border-radius:999px;padding:6px}
 .seg button{
   min-height:52px;padding:.5rem 1.6rem;border:0;border-radius:999px;background:transparent;color:var(--bone);cursor:pointer;
-  font-size:1.1rem;font-weight:600;transition:background-color .2s ease,color .2s ease,transform .14s var(--ease-out);
+  font-size:1.1rem;font-weight:400;transition:background-color .2s ease,color .2s ease,transform .14s var(--ease-out);
 }
 .seg button:active{transform:scale(.97)}
 .seg button.is-on{background:var(--bone);color:var(--black)}
@@ -176,7 +176,7 @@ html.js-scene .ticks{display:flex;gap:8px;list-style:none;grid-area:2/1;margin-t
 .way-skin{background:var(--bone);color:var(--black);border-radius:var(--r);aspect-ratio:1;position:relative;overflow:hidden}
 .way-skin .art{position:absolute;inset:11%;opacity:.07;transition:opacity .6s var(--ease-out)}
 .way-skin[data-way-skin="cover"] .art{opacity:.3}
-.way-skin figcaption{position:absolute;inset-inline-start:1.2rem;bottom:1rem;font-weight:600}
+.way-skin figcaption{position:absolute;inset-inline-start:1.2rem;bottom:1rem;font-weight:400}
 /* before / after: slots for the studio's own photos */
 .results{margin-top:var(--gap)}
 .results > p{margin-top:1rem;font-size:clamp(1.12rem,1.5vw,1.3rem);color:var(--bone-dim)}
@@ -225,7 +225,8 @@ html.js .score-card.in .score-fill{clip-path:inset(0 8.3% 0 0);transition:clip-p
 .faq details:first-child{margin-top:0}
 .faq summary{
   cursor:pointer;list-style:none;padding:1.25rem 1.5rem;min-height:64px;
-  font-size:1.2rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-family:var(--serif);font-weight:400;font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.3;   /* the homepage's FAQ questions */
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
 }
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:16px;height:16px;background:
@@ -246,12 +247,12 @@ html.js .score-card.in .score-fill{clip-path:inset(0 8.3% 0 0);transition:clip-p
 .contact h2{font-size:clamp(2.3rem,6.4vw,6.4rem)}
 .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:clamp(2rem,5vh,3.4rem)}
 .cell{background:var(--tone);border-radius:var(--r);padding:1.6rem 1.8rem;min-height:150px;text-decoration:none}
-.cell h3{font-size:1.2rem;font-family:var(--sans);font-weight:600;color:var(--bone-dim)}
+.cell h3{font-size:1.2rem;font-family:var(--sans);font-weight:400;letter-spacing:normal;color:var(--bone-dim)}
 .cell p{margin-top:.5rem;font-size:1.3rem;line-height:1.6}
 .cell p a{display:inline-block;min-height:44px;line-height:44px}
 .cell-cta{
   background:var(--bone);color:var(--black);display:flex;align-items:center;justify-content:center;gap:.8rem;
-  font-size:1.3rem;font-weight:700;transition:background-color .2s ease,transform .14s var(--ease-out);
+  font-size:1.3rem;font-weight:600;letter-spacing:.05em;transition:background-color .2s ease,transform .14s var(--ease-out);
 }
 .cell-cta svg{width:1.4em;height:1.4em;flex:none}
 .cell-cta:active{transform:scale(.98)}
