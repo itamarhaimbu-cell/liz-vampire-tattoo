@@ -996,7 +996,7 @@ function check(name, ok, detail) {
     await new Promise(r => setTimeout(r, 1500));
     const grid = await pp.evaluate(() => { const i = document.querySelector('.gitem img'); return { cur: i.currentSrc, full: i.src }; });
     check('phone: story film loads when scrolled near; gallery grid uses 600px copies, lightbox keeps full size',
-      /studio\.mp4$/.test(story.src) && story.playing && /\/sm\/w\d\d\.jpg$/.test(grid.cur) && /\/work\/w\d\d\.jpg$/.test(grid.full),
+      /studio\.mp4$/.test(story.src) && story.playing && /\/work\/(w\d\d-600\.(avif|webp)|sm\/w\d\d\.jpg)$/.test(grid.cur) && /\/work\/w\d\d\.jpg$/.test(grid.full),
       JSON.stringify({ story, grid }));
     await ctx.close();
   }

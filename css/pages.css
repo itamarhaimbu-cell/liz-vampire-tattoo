@@ -17,6 +17,7 @@ body{
 }
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
+picture{display:block}
 ::selection{background:var(--bone);color:var(--black)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .display{font-family:var(--serif);font-weight:400;line-height:1.18}

@@ -50,14 +50,15 @@
 .lp-studio img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:var(--ink)}
 .lp-studio figcaption{margin-top:.4rem;font-size:.92rem;color:var(--gray);line-height:1.4}
 
-/* ---------- getting here: address + map image (a link to Google Maps; no embedded map, no third-party code) ---------- */
+/* ---------- getting here: address + map drawing (an SVG from OpenStreetMap data, sharp at any size, drawn 16:9; a link to
+   Google Maps; no embedded map, no third-party code). ---------- */
 .lp-contact{display:grid;grid-template-columns:1fr 1.25fr;gap:1.4rem;align-items:start;margin-top:.8rem}
 .lp-contact address{font-style:normal}
 .page .lp-addr{font-family:var(--serif);font-size:1.5rem;line-height:1.3;color:var(--bone);margin-bottom:.5rem}
 .lp-contact address a{display:inline-block;min-height:44px;line-height:44px}
 .lp-map{margin:0}
 .lp-map > a{display:block;line-height:0}
-.lp-map img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.lp-map img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#141413}
 .lp-map figcaption{margin-top:.3rem;font-size:.82rem;color:var(--gray)}
 .lp-map figcaption a{color:var(--gray);display:inline-block;min-height:24px;line-height:24px}
 .lp-nav{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
