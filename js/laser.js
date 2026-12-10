@@ -1,6 +1,6 @@
 /* ============ LASER TATTOO REMOVAL (/laser/) - the page's script ============
    1. analytics + Google Ads conversions (same account as js/pages.js)
-   2. the drawing   3. entrances   4. header   5. phone bar   6. the fixed picture beside the reading column
+   2. the drawing   3. entrances   4. header   5. phone bar
    Loaded with defer. html.js (motion allowed) and html.lowgpu are set by the inline script in <head>;
    opening hours, the accessibility menu and the cookie notice come from js/common.js. */
 (function () {
@@ -84,10 +84,6 @@
   var art = mandala();
   $$('[data-mandala]').forEach(function (el) { el.innerHTML = art; });
 
-  /* how much ink is left, and how broken the lines are. It never reaches zero: no promise of a clean skin. */
-  var LEVEL = [1, 0.6, 0.32, 0.14];
-  var DASH = ['none', '11 4', '5 6', '1.5 8'];
-
   /* ---------- 2. entrances: the parts of a section arrive one after another, once ---------- */
   if (!still) {
     var groups = $$('[data-rv]');
@@ -128,37 +124,5 @@
       es.forEach(function (e) { setBar(!e.isIntersecting && e.boundingClientRect.top < 0); });
     }, { threshold: 0 }).observe(heroCta);
   } else setBar(true);
-
-  /* ---------- 5. the fixed picture follows the section being read ---------- */
-  $$('[data-split]').forEach(function (split) {
-    var stage = $('.stage', split);
-    if (!stage || !('IntersectionObserver' in window)) return;
-    var items = $$('[data-stage-item]', stage), marks = $$('[data-stage]', split), drawn = $('.st-draw', stage);
-    var ticks = $$('.ticks li', stage), cur = -1, curLevel = -1;
-    function setLevel(k) {
-      if (!drawn || k === curLevel) return;
-      curLevel = k;
-      var a = $('.art', drawn);
-      a.style.opacity = LEVEL[k];
-      $('svg', a).style.strokeDasharray = DASH[k];
-      ticks.forEach(function (li, i) { li.classList.toggle('is-done', i <= k); });
-    }
-    function set(n) {
-      if (n === cur) return;
-      cur = n;
-      items.forEach(function (it) { it.classList.toggle('is-on', +it.getAttribute('data-stage-item') === n); });
-    }
-    setLevel(0);
-    // the mark that crosses the middle of the screen decides
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        set(+e.target.getAttribute('data-stage'));
-        var l = e.target.getAttribute('data-level');
-        if (l !== null) setLevel(+l);
-      });
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-    marks.forEach(function (m) { io.observe(m); });
-  });
 
 })();

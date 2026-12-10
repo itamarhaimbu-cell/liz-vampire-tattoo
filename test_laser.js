@@ -411,29 +411,56 @@ async function barChecks(page, T, size) {
   check(T + 'bottom bar hides again back at the top', !(await state()).shown);
 }
 
-/* ---------- the picture beside the reading column (desktop) ---------- */
+/* ---------- the picture beside the reading column (desktop): one per half, and it never changes ---------- */
 async function stageChecks(browser, name) {
   const T = name + ' 1440 stage: ';
   const { ctx, page } = await open(browser, DESK);
   await walk(page);
-  const on = (i) => page.evaluate((i) => { const s = document.querySelectorAll('.split .stage')[i]; return Array.from(s.querySelectorAll('.st')).map((f) => (f.classList.contains('is-on') ? '1' : '0')).join(''); }, i);
   const go = (sel, frac) => page.evaluate(([sel, frac]) => { const e = document.querySelector(sel); const r = e.getBoundingClientRect(); scrollTo(0, r.top + scrollY + r.height * frac - innerHeight / 2); }, [sel, frac]);
-  const seen = [];
-  for (const [sel, f] of [['#top', 0.3], ['#how .steps', 0.5], ['#machine', 0.5], ['#ways', 0.5]]) { await go(sel, f); await page.waitForTimeout(450); seen.push(await on(0)); }
-  check(T + 'first half: the picture follows the section (treatment, drawing, machine, sketch)', seen.join() === '1000,0100,0010,0001', seen.join());
+  const read = (i) => page.evaluate((i) => { const st = document.querySelectorAll('.split .stage')[i]; const figs = st.querySelectorAll('.st'); const img = st.querySelector('img'); const r = st.getBoundingClientRect(); const cs = getComputedStyle(figs[0]);
+    return { n: figs.length, imgs: st.querySelectorAll('img').length, src: img.currentSrc.split('/').pop().replace(/-\d+\.\w+$/, ''), file: img.currentSrc.split('/').pop(), op: cs.opacity, vis: cs.visibility, tr: getComputedStyle(img).transform, top: Math.round(r.top), h: Math.round(r.height), anim: st.getAnimations({ subtree: true }).length }; }, i);
+  const still = (list, want) => list.every((s) => s.n === 1 && s.imgs === 1 && s.src === want && s.file === list[0].file && s.op === '1' && s.vis === 'visible' && (s.tr === 'none' || s.tr === 'matrix(1, 0, 0, 1, 0, 0)') && s.anim === 0);
+  const first = [];
+  for (const [sel, f] of [['#how', 0.2], ['#how .steps', 0.5], ['#how .slip', 0.5], ['#machine', 0.3], ['#machine', 0.8], ['#ways', 0.5]]) { await go(sel, f); await page.waitForTimeout(350); first.push(await read(0)); }
+  check(T + 'first half: one picture only, the treatment photo, the whole way down (no change, no cross-fade, no zoom)', still(first, 'treatment'), JSON.stringify(first));
+  check(T + 'first half: the picture stays in place while the text scrolls', first.slice(0, 5).every((s) => s.top === first[0].top && s.h === first[0].h), JSON.stringify(first.map((s) => s.top)));
   const second = [];
-  let src0 = null, moved = 0;
-  for (const [sel, f] of [['#about', 0.2], ['#about', 0.8], ['#price', 0.5], ['#faq', 0.3], ['#faq', 0.9]]) {
-    await go(sel, f); await page.waitForTimeout(350);
-    const s = await page.evaluate(() => { const st = document.querySelectorAll('.split .stage')[1]; const figs = st.querySelectorAll('.st'); const img = st.querySelector('img'); const r = st.getBoundingClientRect(); const cs = getComputedStyle(figs[0]);
-      return { n: figs.length, imgs: st.querySelectorAll('img').length, src: img.currentSrc.split('/').pop().replace(/-\d+\.\w+$/, ''), on: figs[0].classList.contains('is-on'), op: cs.opacity, tr: getComputedStyle(img).transform, dur: cs.transitionDuration, top: Math.round(r.top), h: Math.round(r.height), anim: st.getAnimations({ subtree: true }).length }; });
-    second.push(s); if (src0 === null) src0 = s.src; if (s.src !== src0) moved++;
-  }
-  const s0 = second[0];
-  check(T + 'second half: one picture only, the studio photo, the whole way down (no change, no cross-fade, no zoom)',
-    second.every((s) => s.n === 1 && s.imgs === 1 && s.src === 'studio-4' && s.on && s.op === '1' && (s.tr === 'none' || s.tr === 'matrix(1, 0, 0, 1, 0, 0)') && s.anim === 0) && moved === 0 && /^0s/.test(s0.dur), JSON.stringify(second));
+  for (const [sel, f] of [['#about', 0.2], ['#about', 0.8], ['#price', 0.5], ['#faq', 0.3], ['#faq', 0.9]]) { await go(sel, f); await page.waitForTimeout(350); second.push(await read(1)); }
+  check(T + 'second half: one picture only, the studio photo, the whole way down (no change, no cross-fade, no zoom)', still(second, 'studio-4'), JSON.stringify(second));
   check(T + 'second half: the picture stays in place while the text scrolls', second.slice(1, 4).every((s) => s.top === second[1].top && s.h === second[1].h), JSON.stringify(second.map((s) => s.top)));
+  // nothing on the page swaps a picture on scroll: the same files are shown after a second walk, and no script watches the sections
+  const shown = () => page.evaluate(() => Array.from(document.querySelectorAll('main img')).filter((i) => !i.closest('#results') && i.getBoundingClientRect().width > 0).map((i) => i.currentSrc.split('/').pop()).join(','));
+  const before = await shown(); await walk(page); const after = await shown();
+  const d = await page.evaluate(() => ({ marks: document.querySelectorAll('[data-stage],[data-stage-item],[data-level],[data-split]').length,
+    inCol: ['.inl-draw', '.inl-machine', '.inl-sketch'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.width > 100 && r.height > 60; }),
+    hidden: ['.inl-hero', '.inl-studio', '.inl-consult'].map((s) => getComputedStyle(document.querySelector(s)).display) }));
+  check(T + 'no picture anywhere changes on scroll, and nothing is left of the cross-fade sequence', before === after && d.marks === 0, d.marks + ' marks; ' + (before === after ? 'same files' : before + ' -> ' + after));
+  check(T + 'the drawing, the machine and the sketch sit in the text column; the three photos the fixed pictures stand for are not repeated', d.inCol.every(Boolean) && d.hidden.every((x) => x === 'none'), JSON.stringify(d));
   await ctx.close();
+}
+
+/* ---------- the Google Ads sitelinks open /laser/#price, #machine, #faq and #how: each lands on its own section ---------- */
+const ANCHORS = { how: 'איך מסירים קעקוע בלייזר', machine: 'המכשיר: פיקו', price: 'הסרת קעקוע בלייזר, החל מ', faq: 'שאלות על הסרת קעקועים' };
+async function anchorChecks(browser, name) {
+  for (const size of [PHONE, DESK]) {
+    for (const id of Object.keys(ANCHORS)) {
+      const T = name + ' ' + size.width + ' /laser/#' + id + ': ';
+      const { ctx, page, log } = await open(browser, size, { query: '#' + id });
+      await page.waitForTimeout(1500);      // fonts, pictures above and the header settle; the browser keeps the target in place
+      const d = await page.evaluate((id) => {
+        const sec = document.getElementById(id), h = sec && sec.querySelector('h2');
+        if (!sec || !h) return null;
+        const hr = h.getBoundingClientRect(), top = document.querySelector('.top').getBoundingClientRect();
+        const hit = document.elementFromPoint(Math.round(hr.left + hr.width / 2), Math.round(hr.top + hr.height / 2));
+        return { tag: sec.tagName, n: document.querySelectorAll('[id="' + id + '"]').length, title: h.textContent.replace(/\s+/g, ' ').trim(), hTop: Math.round(hr.top), hBottom: Math.round(hr.bottom), headerBottom: Math.round(top.bottom), vh: innerHeight,
+          onTitle: !!hit && (hit === h || h.contains(hit)), y: Math.round(scrollY), path: location.pathname + location.hash };
+      }, id);
+      check(T + 'the id is on its own section, once, and the address stays /laser/#' + id, !!d && d.tag === 'SECTION' && d.n === 1 && d.path === '/laser/#' + id && d.title.indexOf(ANCHORS[id]) === 0, JSON.stringify(d));
+      check(T + 'lands on the section: its title is in the top half of the screen, below the header, not covered', !!d && d.y > 0 && d.hTop >= d.headerBottom && d.hBottom < d.vh * 0.5 && d.onTitle, JSON.stringify(d));
+      check(T + 'no console errors, no failed requests', log.errors.length === 0 && log.failed.length === 0, JSON.stringify(log).slice(0, 300));
+      await ctx.close();
+    }
+  }
 }
 
 /* ---------- opening hours decide which button leads; every tap is tracked once, with the right Ads label ---------- */
@@ -594,6 +621,7 @@ async function run(browserType, name) {
     await ctx.close();
   }
   await stageChecks(browser, name);
+  await anchorChecks(browser, name);
   await sharpChecks(browser, name);
   await cookieChecks(browser, name);
   await ctaChecks(name, browser, PHONE);

@@ -361,7 +361,8 @@ html.js .faq details[open] p{animation:faq-in .22s var(--ease-out) both}
 
 /* ---------- desktop: the fixed picture ---------- */
 @media (min-width:900px){
-  .inl{display:none}
+  .inl-hero,.inl-studio,.inl-consult{display:none}      /* the fixed picture shows these; the drawing, the machine and the sketch stay in the text */
+  .inl-machine{aspect-ratio:auto;height:clamp(17rem,44svh,24rem)}
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);column-gap:clamp(2.5rem,5.5vw,6rem);align-items:start}
   .split-flip{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
   .split-flip .stage{order:-1}
@@ -370,23 +371,13 @@ html.js .faq details[open] p{animation:faq-in .22s var(--ease-out) both}
     display:block;position:sticky;top:var(--top);height:calc(100svh - var(--top) - 1.25rem);
     border-radius:var(--r);overflow:hidden;background:var(--surface);
   }
-  .st{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
-  .st.is-on{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
-  .st img{width:100%;height:100%;object-fit:cover;transform:scale(1.045);transition:transform 1.5s var(--ease-out)}
-  .st.is-on img{transform:none}
-  html.js:not(.lit) .st.is-on img{transform:scale(1.06)}
-  html.lowgpu .st img{transform:none;transition:none}
-  .st[data-stage-item="0"] img{object-position:62% 62%}
-  .st[data-stage-item="3"] img{object-position:50% 56%}
+  /* one picture per half, the whole way down: nothing changes while scrolling (owner, 10 Dec) */
+  .st{position:absolute;inset:0}
+  .st img{width:100%;height:100%;object-fit:cover}
+  .st-hero img{object-position:62% 62%;transition:transform 1.5s var(--ease-out)}
+  html.js:not(.lit) .st-hero img{transform:scale(1.06)}      /* settles once as the page opens, never again */
+  html.lowgpu .st-hero img{transform:none;transition:none}
   .st-studio img{object-position:50% 78%}      /* the chairs and the floor stay; the ceiling gives way first */
-  .st-draw{color:var(--ink)}
-  .st-draw .art{position:absolute;inset:0;margin:auto;width:min(72%,62svh);aspect-ratio:1;transition:opacity .9s var(--ease-out)}
-  .ticks{position:absolute;bottom:1.6rem;inset-inline:0;display:flex;justify-content:center;gap:8px;list-style:none}
-  .ticks li{width:2.6rem;height:.5rem;border-radius:999px;background:rgba(0,0,0,.16);transition:background-color .4s ease}
-  .ticks li.is-done{background:var(--key)}
-  .st-machine img{object-fit:contain;object-position:50% 100%;padding:9% 16% 0;transform:none}
-  /* the second picture never changes: the studio, the whole way down (owner, 10 Dec) */
-  .stage .st-studio,.stage .st-studio img{transition:none;transform:none!important}
 
   .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--top) + 1rem)}
   .hero h1{font-size:1.1rem}
@@ -423,5 +414,5 @@ html.a11y-contrast .inl-draw .tone svg{opacity:1}
 html.a11y-contrast .stars svg{fill:rgba(0,0,0,.3)}
 html.a11y-contrast .slip{clip-path:none;padding-bottom:0}
 @media (prefers-reduced-motion:reduce){
-  .btn,.chip,.cmp-tag,.is-gliding .cmp-after,.is-gliding .cmp-handle,.mobile-bar a > *,.faq summary::after,.st,.st img,.top,.mobile-bar,.ticks li,.st-draw .art{transition:none!important}
+  .btn,.chip,.cmp-tag,.is-gliding .cmp-after,.is-gliding .cmp-handle,.mobile-bar a > *,.faq summary::after,.st img,.top,.mobile-bar{transition:none!important}
 }
