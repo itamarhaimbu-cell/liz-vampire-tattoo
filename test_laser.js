@@ -491,6 +491,13 @@ async function siteChecks() {
     if (!/<a href="\/laser\/">הסרת קעקועים בלייזר<\/a>/.test((await get(u)).html)) linked.push(u);
   }
   check('the homepage footer and the 7 service pages link to /laser/', linked.length === 0, JSON.stringify(linked));
+  // owner, 10 Dec: "two generations" is removed from the whole site (mother and son is a different fact and stays)
+  const gen = [];
+  for (const u of pages.concat(['/accessibility.html', '/privacy.html', '/terms.html', '/404.html'])) {
+    if (/דורות|דור השני|דור שני|generation/i.test((await get(u)).html)) gen.push(u);
+  }
+  check('owner (10 Dec): "two generations" is on no page of the site (text, meta, Open Graph, structured data, alt)', gen.length === 0, JSON.stringify(gen));
+  check('homepage artists heading is "האמנים · ליז ורותם"', /<h2 class="kicker" data-fade>האמנים · ליז ורותם<\/h2>/.test(home), '');
   const sm = (await get('/sitemap.xml')).html;
   check('sitemap.xml: 12 URLs, /laser/ among them', (sm.match(/<loc>/g) || []).length === 12 && sm.includes('<loc>https://lizvampiretattoo.com/laser/</loc>'), '');
 }
