@@ -302,6 +302,9 @@ html.js .faq details[open] p{animation:faq-in .22s var(--ease-out) both}
   /* first visit: the cookie strip is open, so the accessibility button sits above it, never on its button */
   html.cookie-open .a11y-tab{bottom:calc(68px + env(safe-area-inset-bottom) + 6rem)}
   html.cookie-open.bar-wait:not(.bar-on) .a11y-tab{bottom:6rem}
+  /* the footer ends above the accessibility button, so at the end of the page the button covers no link or text */
+  .foot{padding-bottom:5.2rem}
+  html.cookie-open .foot{padding-bottom:10.4rem}
   .mobile-bar a{display:flex;align-items:center;justify-content:center;text-decoration:none;-webkit-user-select:none;user-select:none}
   .mobile-bar a > *{transition:transform .14s var(--ease-out)}
   .mobile-bar a:active > *{transform:scale(.96)}
