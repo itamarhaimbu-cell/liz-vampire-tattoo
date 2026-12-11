@@ -477,16 +477,17 @@ function check(name, ok, detail) {
   });
   check('custom 404 page served', notFound.status === 404 && notFound.body.includes('404') && notFound.body.includes('קעקוע'), `status=${notFound.status}`);
 
-  // the studio's Hebrew name is spelled with two ו (owner, 11 Dec 2026): the old single-ו spelling is on no page
+  // the studio's Hebrew name is ליז וומפייר: two ו and no א (owner's correction, 11 Dec 2026). Neither earlier spelling is on any page
   const heName = await page.evaluate(async (notFoundBody) => {
-    const oldName = 'ליז ו' + 'אמפייר', newName = 'ליז וו' + 'אמפייר';
+    const name = 'ליז וומפייר', wrong = ['ליז וו' + 'אמפייר', 'ליז ו' + 'אמפייר', 'וו' + 'אמפייר', 'ו' + 'אמפייר'];
     const pages = ['', 'tattoos/', 'realism/', 'black-and-white/', 'color/', 'cover-up/', 'prices/', 'aftercare/', 'piercing/', 'laser/', 'accessibility.html', 'privacy.html', 'terms.html'];
     const old = [], missing = [];
-    for (const u of pages) { const t = await (await fetch('/' + u)).text(); if (t.includes(oldName)) old.push(u || '/'); if (!t.includes(newName)) missing.push(u || '/'); }
-    if (notFoundBody.includes(oldName)) old.push('404'); if (!notFoundBody.includes(newName)) missing.push('404');
+    const look = (u, t) => { if (wrong.some(w => t.includes(w))) old.push(u); if (!t.includes(name)) missing.push(u); };
+    for (const u of pages) look(u || '/', await (await fetch('/' + u)).text());
+    look('404', notFoundBody);
     return { old, missing };
   }, notFound.body);
-  check('Hebrew name is spelled with two ו on all 13 pages and the 404 page; the single-ו spelling is on none', heName.old.length === 0 && heName.missing.length === 0, JSON.stringify(heName));
+  check('Hebrew name is spelled ליז וומפייר on all 13 pages and the 404 page; ליז וו' + 'אמפייר and ליז ו' + 'אמפייר are on none', heName.old.length === 0 && heName.missing.length === 0, JSON.stringify(heName));
 
   // screenshot of proof + faq
   await page.evaluate(() => {
