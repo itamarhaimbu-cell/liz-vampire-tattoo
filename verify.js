@@ -477,6 +477,17 @@ function check(name, ok, detail) {
   });
   check('custom 404 page served', notFound.status === 404 && notFound.body.includes('404') && notFound.body.includes('קעקוע'), `status=${notFound.status}`);
 
+  // the studio's Hebrew name is spelled with two ו (owner, 11 Dec 2026): the old single-ו spelling is on no page
+  const heName = await page.evaluate(async (notFoundBody) => {
+    const oldName = 'ליז ו' + 'אמפייר', newName = 'ליז וו' + 'אמפייר';
+    const pages = ['', 'tattoos/', 'realism/', 'black-and-white/', 'color/', 'cover-up/', 'prices/', 'aftercare/', 'piercing/', 'laser/', 'accessibility.html', 'privacy.html', 'terms.html'];
+    const old = [], missing = [];
+    for (const u of pages) { const t = await (await fetch('/' + u)).text(); if (t.includes(oldName)) old.push(u || '/'); if (!t.includes(newName)) missing.push(u || '/'); }
+    if (notFoundBody.includes(oldName)) old.push('404'); if (!notFoundBody.includes(newName)) missing.push('404');
+    return { old, missing };
+  }, notFound.body);
+  check('Hebrew name is spelled with two ו on all 13 pages and the 404 page; the single-ו spelling is on none', heName.old.length === 0 && heName.missing.length === 0, JSON.stringify(heName));
+
   // screenshot of proof + faq
   await page.evaluate(() => {
     const s = document.querySelector('#proof');

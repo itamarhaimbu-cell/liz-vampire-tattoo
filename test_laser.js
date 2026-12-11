@@ -281,7 +281,7 @@ async function contentChecks(page, T) {
     };
   });
   check(T + 'exactly one H1 with the fixed text', d.h1n === 1 && d.h1 === 'הסרת קעקועים בלייזר בראשון לציון', d.h1n + ' ' + d.h1);
-  ['יש לכם קעקוע שכבר לא מתאים?', 'תגיעו לייעוץ בחינם, ומשם נחליט ביחד.', 'ליז ואמפייר טאטו, הרצל 91, ראשון לציון.', 'מסירים את כל צבעי הדיו.', 'מטפלים מגיל 16.', 'לפי הגודל והסוג.', 'לסטודיו רישיון משרד הבריאות.', '054-226-4377']
+  ['יש לכם קעקוע שכבר לא מתאים?', 'תגיעו לייעוץ בחינם, ומשם נחליט ביחד.', 'ליז וואמפייר טאטו, הרצל 91, ראשון לציון.', 'מסירים את כל צבעי הדיו.', 'מטפלים מגיל 16.', 'לפי הגודל והסוג.', 'לסטודיו רישיון משרד הבריאות.', '054-226-4377']
     .forEach((s) => check(T + 'first screen has: ' + s, d.heroText.replace(/ /g, ' ').indexOf(s) > -1));
   check(T + 'first screen price fact', /טיפול עולה החל מ־\s?₪\s?200, לפי הגודל והסוג\./.test(d.heroText), d.heroText);
   check(T + 'first screen: the button and the line under it sit above the four facts', d.ctaFirst);
@@ -372,8 +372,8 @@ async function layoutChecks(page, T, size) {
   check(T + 'tap targets are at least 44 px', d.small.length === 0, d.small.slice(0, 8).join(' | '));
   check(T + 'no broken image', d.broken.length === 0, d.broken.join(' '));
   check(T + 'no stretched picture', d.stretched.length === 0, d.stretched.join(' '));
-  if (size.w >= 900) check(T + 'header: logo at the right, six links centred on the page (the main site first), white bar', d.navLinks === 6 && d.navFirst === 'ליז ואמפייר|/' && Math.abs(d.navOff) <= 1 && d.brandRight < 120 && /rgb\(255, 255, 255\)/.test(d.headBg), JSON.stringify(d));
-  else check(T + 'header: logo at the right, the main-site link and the contact link on one row clear of the logo, white bar', d.navLinks === 2 && d.navFirst === 'ליז ואמפייר|/' && d.navRow && d.navClear && d.brandRight < 60 && /rgb\(255, 255, 255\)/.test(d.headBg), JSON.stringify(d));
+  if (size.w >= 900) check(T + 'header: logo at the right, six links centred on the page (the main site first), white bar', d.navLinks === 6 && d.navFirst === 'ליז וואמפייר|/' && Math.abs(d.navOff) <= 1 && d.brandRight < 120 && /rgb\(255, 255, 255\)/.test(d.headBg), JSON.stringify(d));
+  else check(T + 'header: logo at the right, the main-site link and the contact link on one row clear of the logo, white bar', d.navLinks === 2 && d.navFirst === 'ליז וואמפייר|/' && d.navRow && d.navClear && d.brandRight < 60 && /rgb\(255, 255, 255\)/.test(d.headBg), JSON.stringify(d));
 }
 
 /* ---------- every photo is sharp enough for the screen it is on (the file the browser chose against the box it fills) ---------- */
