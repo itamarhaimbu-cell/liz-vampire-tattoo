@@ -157,7 +157,7 @@ function staticChecks() {
   check('file: no laser image is over 260 kB', big.length === 0, big.join(' '));
   check('file: the preview copies are gone', !fs.existsSync(path.join(root, 'laser', 'redesign')) && !fs.existsSync(path.join(root, 'laser', 'variants')) &&
     !fs.existsSync(path.join(root, 'css', 'laser-rd-a.css')) && !fs.existsSync(path.join(root, 'css', 'laser-rd-b.css')) && !fs.existsSync(path.join(root, 'js', 'laser-rd.js')));
-  check('file: the first-screen button comes before the four facts', html.indexOf('data-hero-cta') > -1 && html.indexOf('data-hero-cta') < html.indexOf('<ul class="facts">'));
+  check('file: the first-screen button comes before the five facts, and the 10 years of laser removal lead them', html.indexOf('data-hero-cta') > -1 && html.indexOf('data-hero-cta') < html.indexOf('<ul class="facts">') && (html.match(/<ul class="facts">([\s\S]*?)<\/ul>/)[1].match(/<li>/g) || []).length === 5 && /<ul class="facts">\s*<li>יותר מ־10 שנות ניסיון בהסרת קעקועים בלייזר\.<\/li>/.test(html));
 }
 
 /* ---------- SEO, structured data, links, the studio's facts (once, Chromium desktop) ---------- */
@@ -206,7 +206,7 @@ async function seoChecks(browser) {
     };
   });
   check('title + description: הסרת קעקועים בלייזר, ראשון לציון, the machine, the price, free consultation',
-    /^הסרת קעקועים בלייזר בראשון לציון/.test(d.title) && /הסרת קעקועים בלייזר בראשון לציון/.test(d.desc) && /פיקו 4 מבית לומניס/.test(d.desc) && /200 ₪/.test(d.desc) && /ייעוץ ראשון חינם/.test(d.desc) && d.desc.length <= 160,
+    /^הסרת קעקועים בלייזר בראשון לציון/.test(d.title) && /הסרת קעקועים בלייזר בראשון לציון/.test(d.desc) && /פיקו 4 מבית לומניס/.test(d.desc) && /200 ₪/.test(d.desc) && /יותר מ-10 שנות ניסיון בהסרה/.test(d.desc) && /מאז 1996/.test(d.desc) && /ייעוץ ראשון חינם/.test(d.desc) && d.desc.length <= 160,
     d.title + ' | ' + d.desc + ' (' + d.desc.length + ')');
   check('indexable: canonical /laser/, no noindex, in sitemap.xml, lang he / rtl',
     d.canonical === 'https://lizvampiretattoo.com/laser/' && !/noindex/.test(d.robots) && d.inSitemap && d.lang === 'he/rtl', JSON.stringify({ c: d.canonical, r: d.robots, s: d.inSitemap, l: d.lang }));
@@ -281,10 +281,10 @@ async function contentChecks(page, T) {
     };
   });
   check(T + 'exactly one H1 with the fixed text', d.h1n === 1 && d.h1 === 'הסרת קעקועים בלייזר בראשון לציון', d.h1n + ' ' + d.h1);
-  ['יש לכם קעקוע שכבר לא מתאים?', 'תגיעו לייעוץ בחינם, ומשם נחליט ביחד.', 'ליז וומפייר טאטו, הרצל 91, ראשון לציון.', 'מסירים את כל צבעי הדיו.', 'מטפלים מגיל 16.', 'לפי הגודל והסוג.', 'לסטודיו רישיון משרד הבריאות.', '054-226-4377']
+  ['יש לכם קעקוע שכבר לא מתאים?', 'תגיעו לייעוץ בחינם, ומשם נחליט ביחד.', 'ליז וומפייר טאטו, הרצל 91, ראשון לציון.', 'יותר מ־10 שנות ניסיון בהסרת קעקועים בלייזר.', 'מסירים את כל צבעי הדיו.', 'מטפלים מגיל 16.', 'לפי הגודל והסוג.', 'לסטודיו רישיון משרד הבריאות.', '054-226-4377']
     .forEach((s) => check(T + 'first screen has: ' + s, d.heroText.replace(/ /g, ' ').indexOf(s) > -1));
   check(T + 'first screen price fact', /טיפול עולה החל מ־\s?₪\s?200, לפי הגודל והסוג\./.test(d.heroText), d.heroText);
-  check(T + 'first screen: the button and the line under it sit above the four facts', d.ctaFirst);
+  check(T + 'first screen: the button and the line under it sit above the five facts', d.ctaFirst);
   check(T + 'he / rtl', d.lang === 'he' && d.dir === 'rtl');
   check(T + 'rendered fonts are only Suez One and Assistant', Object.keys(d.fams).every((f) => f === 'Suez One' || f === 'Assistant'), JSON.stringify(d.fams));
   check(T + 'every section is present', d.sections.length === 0 && d.foot && d.bar, d.sections.join(','));
@@ -297,7 +297,7 @@ async function contentChecks(page, T) {
   check(T + 'no captions on any other picture', d.figcapsElsewhere === 0, String(d.figcapsElsewhere));
   check(T + 'no AI or "illustration" wording in alt texts', d.alts.every((a) => !/AI|המחשה|בינה|נוצר/.test(a)));
   check(T + 'every image has width and height', d.imgsNoSize === 0, String(d.imgsNoSize));
-  check(T + 'studio: rating and licence', /4\.6/.test(d.about) && /244/.test(d.about) && /לסטודיו רישיון משרד הבריאות/.test(d.about));
+  check(T + 'studio: rating, more than 10 years of laser removal, and licence', /4\.6/.test(d.about) && /244/.test(d.about) && /יותר מ־10 שנות ניסיון בהסרת קעקועים בלייזר\./.test(d.about) && /לסטודיו רישיון משרד הבריאות/.test(d.about));
   check(T + 'price: from 200 and free consultation', /200/.test(d.price) && /חינם/.test(d.price));
   check(T + 'questions: 8', d.faqN === 8, String(d.faqN));
   check(T + 'contact: address, hours, phone', /הרצל 91/.test(d.contact) && /11:00–20:00/.test(d.contact) && /10:00–14:00/.test(d.contact) && /054-226-4377/.test(d.contact));

@@ -203,6 +203,7 @@ picture{display:block;width:100%;height:100%}
 html.js .stars .stars-fill{clip-path:inset(0 100% 0 0)}
 html.js .rv.in .stars-fill{clip-path:inset(0 8.3% 0 0);transition:clip-path 1.2s var(--ease-out) .35s}
 .score-count{margin-top:.5rem;font-weight:700;font-size:1.15rem;line-height:1.35}
+.lic + .lic{margin-top:.6rem}
 .lic{margin-top:1.6rem;max-width:none;background:var(--surface);border-radius:var(--r);padding:1.1rem 1.4rem;font-family:var(--serif);font-size:1.3rem;line-height:1.3}
 
 /* ---------- 7 · price ---------- */
