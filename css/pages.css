@@ -117,7 +117,6 @@ picture{display:block}
 .mobile-bar{display:none}
 @media (max-width:820px){
   .page-top nav .top-gallery{display:none}
-  .crumbs{padding-inline-start:56px} /* clear the fixed accessibility tab (right edge, top 84px on phones) */
   .work-grid{grid-template-columns:repeat(2,1fr)}
   body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   .mobile-bar{

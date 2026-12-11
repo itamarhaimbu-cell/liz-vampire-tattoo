@@ -691,7 +691,7 @@ function check(name, ok, detail) {
   const menu0 = await ad.evaluate(() => {
     const t = document.querySelector('.a11y-tab');
     const r = t.getBoundingClientRect();
-    return { exists: !!t, label: t.textContent.trim(), rightEdge: Math.round(innerWidth - r.right), expanded: t.getAttribute('aria-expanded') };
+    return { exists: !!t, label: t.textContent.trim(), rightEdge: Math.round(innerWidth - r.right), fromBottom: Math.round(innerHeight - r.bottom), expanded: t.getAttribute('aria-expanded') };
   });
   await ad.click('.a11y-tab'); await wait(450);
   const menu1 = await ad.evaluate(() => ({ expanded: document.querySelector('.a11y-tab').getAttribute('aria-expanded'),
@@ -699,8 +699,8 @@ function check(name, ok, detail) {
     opts: document.querySelectorAll('.a11y-opt').length }));
   await ad.keyboard.press('Escape'); await wait(400);
   const menu2 = await ad.evaluate(() => ({ closed: document.getElementById('a11yPanel').hidden, focusTab: document.activeElement.classList.contains('a11y-tab') }));
-  check('a11y menu: side tab opens panel, Esc closes and returns focus',
-    menu0.exists && menu0.label === 'נגישות' && menu0.rightEdge === 0 && menu1.expanded === 'true' && menu1.panel && menu1.focusIn && menu1.opts === 4 && menu2.closed && menu2.focusTab,
+  check('a11y menu: tab at the bottom of the right edge (off the text), opens panel, Esc closes and returns focus',
+    menu0.exists && menu0.label === 'נגישות' && menu0.rightEdge === 0 && menu0.fromBottom > 0 && menu0.fromBottom < 60 && menu1.expanded === 'true' && menu1.panel && menu1.focusIn && menu1.opts === 4 && menu2.closed && menu2.focusTab,
     JSON.stringify({ menu0, menu1, menu2 }));
 
   await ad.click('.a11y-tab'); await wait(400);
@@ -724,7 +724,8 @@ function check(name, ok, detail) {
   check('a11y menu: reset clears every setting', !/a11y-/.test(resetCls), resetCls);
 
   // stop animations: static layout, no mask zoom, every video paused
-  await ad.click('.a11y-tab'); await wait(400);
+  // (the panel is still open after the reset; the tab now sits clear of the panel, so a click on it would close it)
+  if (await ad.evaluate(() => document.getElementById('a11yPanel').hidden)) { await ad.click('.a11y-tab'); await wait(400); }
   await Promise.all([ad.waitForNavigation({ waitUntil: 'networkidle2' }), ad.click('.a11y-opt[data-opt="still"]')]);
   await wait(1500);
   const still = await ad.evaluate(() => ({
